@@ -12,6 +12,8 @@ on:
       - 'logo.png'
       - 'docs/**'
       - 'test/**'
+  # A first push of main with the same content as dev starts nothing
+  workflow_dispatch:
 
 jobs:
   build-and-release:

@@ -22,6 +22,18 @@
             <div class="fieldDescription checkboxFieldDescription" data-fr="L’accueil s’ouvre sur un film ou une série pas encore vus, avec quatre autres titres à choisir.">The home page opens on a film or series you have not seen, with four more to choose from.</div>
           </div>
           <div class="checkboxContainer checkboxContainer-withDescription">
+            <label><input is="emby-checkbox" type="checkbox" id="Trailers"><span data-fr="Bande-annonce">Trailers</span></label>
+            <div class="fieldDescription checkboxFieldDescription" data-fr="Le titre à l’affiche lance sa bande-annonce tout seul, sans le son au départ : un fichier du serveur d’abord, YouTube sinon.">The featured title plays its trailer by itself, muted at first: a file on your server if there is one, YouTube otherwise.</div>
+          </div>
+          <div class="checkboxContainer checkboxContainer-withDescription">
+            <label><input is="emby-checkbox" type="checkbox" id="Trailers4K"><span data-fr="Bande-annonce en 4K">Trailers in 4K</span></label>
+            <div class="fieldDescription checkboxFieldDescription" data-fr="Demande la 4K à YouTube quand elle existe. À couper si la connexion ou l’appareil ne suit pas.">Asks YouTube for 4K where it exists. Switch it off for slow connections or devices.</div>
+          </div>
+          <div class="checkboxContainer checkboxContainer-withDescription">
+            <label><input is="emby-checkbox" type="checkbox" id="SponsorBlock"><span data-fr="SponsorBlock">SponsorBlock</span></label>
+            <div class="fieldDescription checkboxFieldDescription" data-fr="Saute les sponsors, les intros et les fins signalés par la communauté. Envoie l’identifiant de la vidéo YouTube à sponsor.ajay.app.">Skips sponsors, intros and endings marked by the community. Sends the id of the YouTube video to sponsor.ajay.app.</div>
+          </div>
+          <div class="checkboxContainer checkboxContainer-withDescription">
             <label><input is="emby-checkbox" type="checkbox" id="Palette"><span data-fr="Couleurs">Colours</span></label>
             <div class="fieldDescription checkboxFieldDescription" data-fr="Noir velours, ivoire et laiton à la place du gris et du bleu, lecteur compris. Prévu pour le thème sombre.">Velvet black, ivory and brass instead of grey and blue, player included. Made for the dark theme.</div>
           </div>
@@ -63,7 +75,7 @@
       (function () {
         var id = "f0180e11-1c5f-4454-8ef6-afbe710689ee";
         var page = document.querySelector("#RideauConfigPage");
-        var switches = ["Hero", "Palette", "Cards", "Header", "Details", "Login", "Skeletons", "Transitions"];
+        var switches = ["Hero", "Trailers", "Trailers4K", "SponsorBlock", "Palette", "Cards", "Header", "Details", "Login", "Skeletons", "Transitions"];
         var accent = page.querySelector("#AccentColor");
 
         if (/^fr/i.test(document.documentElement.lang || navigator.language)) {

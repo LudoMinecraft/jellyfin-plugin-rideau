@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Jellyfin.Plugin.Rideau.Configuration;
 
@@ -53,7 +54,7 @@ public static class Bundle
     /// <param name="config">The plugin configuration.</param>
     /// <returns>The JavaScript text.</returns>
     public static string Js(PluginConfiguration config)
-        => $"window.RideauConfig={{hero:{(config.Hero ? "true" : "false")}}};\n" + Read("rideau.js");
+        => "window.RideauConfig=" + JsonSerializer.Serialize(new { hero = config.Hero, trailers = config.Trailers, trailers4k = config.Trailers4K, sponsorBlock = config.SponsorBlock }) + ";\n" + Read("rideau.js");
 
     private static string Read(string file)
     {

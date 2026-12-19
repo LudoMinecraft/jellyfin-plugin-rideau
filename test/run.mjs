@@ -21,6 +21,31 @@ const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
 const SIZES = { desktop: [1440, 810, 1], tv: [1920, 1080, 1], mobile: [390, 844, 2], uhd: [3840, 2160, 1] };
 
+/** Nothing leaves the computer: these two answer for SponsorBlock and for YouTube's player. */
+const SEGMENTS = [{ actionType: "skip", segment: [0, 5] }, { actionType: "skip", segment: [20, 25] }, { actionType: "mute", segment: [30, 35] }, { actionType: "skip", segment: [50, 60] }];
+const PLAYER = `<script>
+  let time = 0, state = -1;
+  const say = (m) => parent.postMessage(JSON.stringify(m), "*");
+  addEventListener("message", ({ data }) => {
+    const { event, func, args } = JSON.parse(data);
+    if (event === "listening") {
+      if (location.pathname.includes("refused")) return say({ event: "onError", info: 101 });
+      state = 1;
+      say({ event: "onReady", info: null });
+    }
+    if (!func) return;
+    say({ event: "told", func, args });
+    if (func === "seekTo") time = args[0];
+    if (func === "playVideo") state = 1;
+    if (func === "pauseVideo") state = 2;
+  });
+  setInterval(() => { if (state === 1) { time += 0.1; say({ event: "infoDelivery", info: { currentTime: time, duration: 60, playerState: 1 } }); } }, 100);
+</script>`;
+function outside({ requestId, request }, send) {
+  const body = request.url.startsWith("https://www.youtube-nocookie.com/embed/") ? PLAYER : request.url.startsWith("https://sponsor.ajay.app/api/skipSegments?videoID=") ? JSON.stringify(SEGMENTS) : null;
+  send(body ? "Fetch.fulfillRequest" : "Fetch.failRequest", body ? { requestId, responseCode: 200, responseHeaders: [{ name: "Content-Type", value: "text/html" }, { name: "Access-Control-Allow-Origin", value: "*" }], body: Buffer.from(body).toString("base64") } : { requestId, errorReason: "Failed" }).catch(() => {});
+}
+
 /** Opens a page and hands back a small remote control for it. */
 async function open(query, size, { reducedMotion = false } = {}) {
   const [width, height, deviceScaleFactor] = SIZES[size];
@@ -32,6 +57,7 @@ async function open(query, size, { reducedMotion = false } = {}) {
   socket.onmessage = ({ data }) => {
     const m = JSON.parse(data);
     if (m.method === "Runtime.exceptionThrown") errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+    if (m.method === "Fetch.requestPaused") outside(m.params, send);
     waiting.get(m.id)?.(m);
   };
   const send = (method, args = {}) => new Promise((done, fail) => { waiting.set(++id, (m) => m.error ? fail(new Error(m.error.message)) : done(m.result)); socket.send(JSON.stringify({ id, method, params: args })); });
@@ -39,6 +65,7 @@ async function open(query, size, { reducedMotion = false } = {}) {
   await send("Runtime.enable");
   await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor, mobile: size === "mobile" });
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: reducedMotion ? "reduce" : "no-preference" }, { name: "hover", value: size === "mobile" ? "none" : "hover" }] });
+  await send("Fetch.enable", { patterns: [{ urlPattern: "https://*" }] });
   await send("Page.navigate", { url: base + query });
   const run = async (expression) => {
     const r = await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true });
@@ -67,6 +94,11 @@ try {
     ["Desktop", "?check=all&layout=desktop", "desktop"],
     ["TV", "?check=all&layout=tv", "tv"],
     ["Mobile", "?check=all&layout=mobile", "mobile"],
+    ["Trailer", "?check=trailer", "desktop"],
+    ["Trailer file on the server", "?check=file&file=trailer", "desktop"],
+    ["Trailer file that does not play", "?check=brokenfile&file=broken", "desktop"],
+    ["Trailer switched off", "?check=notrailer&Trailers=false", "desktop"],
+    ["Trailer without 4K and SponsorBlock", "?check=plaintrailer&Trailers4K=false&SponsorBlock=false", "desktop"],
     ["4K", "?check=picture", "uhd"],
     ["Reduced motion", "?check=still", "desktop", { reducedMotion: true }],
     ["Everything off", "?check=off&Hero=false&Palette=false&Cards=false&Header=false&Details=false&Login=false&Skeletons=false&Transitions=false", "desktop"],
@@ -78,7 +110,7 @@ try {
     if (only && only !== name) continue;
     const page = await open(query, size, options);
     let lines;
-    for (let i = 0; i < 120 && !lines; i++) { await wait(250); lines = await page.run("window.checkLines"); }
+    for (let i = 0; i < 400 && !lines; i++) { await wait(250); lines = await page.run("window.checkLines"); }
     report(name, lines || [], page.errors);
     await page.close();
   }

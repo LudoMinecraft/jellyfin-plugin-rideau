@@ -12,6 +12,7 @@ const ICONS = {
   favorite: "M12 21.3 10.6 20C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1A6 6 0 0 1 16.500 3C19.600 3 22 5.400 22 8.500c0 3.800-3.400 6.900-8.600 11.500z",
   more_vert: "M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z", menu: "M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z",
   home: "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z", arrow_back: "M20 11H7.800l5.600-5.600L12 4l-8 8 8 8 1.400-1.400L7.800 13H20z", chevron_right: "M10 6 8.600 7.400 13.200 12l-4.600 4.600L10 18l6-6z", chevron_left: "M15.400 7.400 14 6l-6 6 6 6 1.400-1.400L10.800 12z",
+  volume_up: "M3 9v6h4l5 5V4L7 9zm13.500 3A4.500 4.500 0 0 0 14 8v8a4.500 4.500 0 0 0 2.500-4zM14 3.200v2.100a7 7 0 0 1 0 13.400v2.100a9 9 0 0 0 0-17.600z", volume_off: "M3 9v6h4l5 5V4L7 9zm18 .400L19.600 8 17.500 10.100 15.400 8 14 9.400l2.100 2.100L14 13.600 15.400 15l2.100-2.100L19.600 15l1.400-1.400-2.100-2.100z",
   person: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.700 0-8 1.300-8 4v2h16v-2c0-2.700-5.300-4-8-4z", theaters: "M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3zM8 17H6v-2h2zm0-4H6v-2h2zm0-4H6V7h2zm10 8h-2v-2h2zm0-4h-2v-2h2zm0-4h-2V7h2z",
   replay: "M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z", pause: "M6 19h4V5H6zm8-14v14h4V5z", fullscreen: "M7 14H5v5h5v-2H7zm-2-4h2V7h3V5H5zm12 7h-3v2h5v-5h-2zM14 5v2h3v3h2V5z"
 };
@@ -30,6 +31,10 @@ const ITEMS = NAMES.map((Name, i) => ({
   Id: "film" + i, ServerId: "server", Name, Type: i % 4 === 3 ? "Series" : "Movie", MediaType: i % 4 === 3 ? undefined : "Video", IsFolder: i % 4 === 3,
   ProductionYear: 2026 - i, CommunityRating: 8.4 - i * 0.17, RunTimeTicks: (94 + i * 7) * 6e8, OfficialRating: "12", Genres: [["Mystère", "Drame"], ["Policier"], ["Fantastique", "Drame"], ["Aventure"]][i % 4],
   Overview: OVERVIEW[i % 4], ImageTags: { Primary: "p", ...(i === 2 && { Logo: "l" }) }, BackdropImageTags: ["b"],
+  // Big Buck Bunny (Blender Foundation, CC BY), which exists in 4K. run.mjs answers for YouTube during the checks.
+  RemoteTrailers: i % 5 === 3 ? [] : [...(i === 1 ? [{ Url: "https://youtu.be/refused0000" }] : []), { Url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ" }],
+  LocalTrailerCount: params.has("file") && i === 0 ? 1 : 0,
+
   UserData: { Played: i > 11, PlaybackPositionTicks: [1, 5, 8, 10].includes(i) ? 4e10 : 0 }
 }));
 
@@ -82,6 +87,9 @@ window.ApiClient = {
     if (q.IsPlayed === false) items = items.filter((i) => !i.UserData.Played);
     return { Items: JSON.parse(JSON.stringify(items.slice(0, q.Limit))) };
   },
+  accessToken: () => "token",
+  getUrl: (path, q) => "/" + path + "?" + new URLSearchParams(q),
+  getLocalTrailers: async () => [{ Id: params.get("file") }],
   getPluginConfiguration: async () => ({ Hero: true, Palette: true, Cards: true, Header: false, Details: true, Login: true, Skeletons: true, Transitions: true, AccentColor: "#d9b36c", ...window.savedConfig }),
   updatePluginConfiguration: async (id, config) => { window.savedConfig = config; window.savedId = id; }
 };

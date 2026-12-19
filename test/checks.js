@@ -2,7 +2,7 @@
 (async () => {
   const lines = [];
   const check = (name, ok, info = "") => lines.push(`${ok ? "PASS" : "FAIL"}  ${name}${ok || info === "" ? "" : ` (${info})`}`);
-  const until = async (test) => { for (let i = 0; i < 50 && !test(); i++) await wait(100); return !!test(); };
+  const until = async (test) => { for (let i = 0; i < 90 && !test(); i++) await wait(100); return !!test(); };
   const style = (selector, pseudo) => getComputedStyle($(selector), pseudo);
   const box = (selector) => $(selector).getBoundingClientRect();
   const go = async (hash) => { location.hash = hash; await wait(500); };
@@ -19,12 +19,13 @@
       // Home
       check("the hero opens on an unseen title", await ready());
       const first = hero().dataset.current;
-      check("asks for 5 unseen films and series with a backdrop", calls.some((c) => c.items && c.Limit === 5 && c.IsPlayed === false && c.ImageTypes === "Backdrop" && c.SortBy === "Random"));
+      check("asks for unseen films and series with a backdrop", calls.some((c) => c.items && c.Limit === 20 && c.IsPlayed === false && c.ImageTypes === "Backdrop" && c.SortBy === "Random"));
       check("only the picture on show is loaded", images().length === 1, images().length);
       check("the hero starts at the top, under the header", Math.abs(box(".rideau-hero").top + scrollY) < 1, box(".rideau-hero").top);
       check("text and buttons are on screen", box(".rideau-hero-body").top >= 0 && box(".rideau-hero-body").bottom <= innerHeight, JSON.stringify(box(".rideau-hero-body")));
       check("text stays clear of the header", box(".rideau-hero-title").top >= box(".headerTop").bottom, box(".rideau-hero-title").top);
       check("the page does not scroll sideways", sideways(), root.scrollWidth);
+      check("every button fits the screen", [...hero().querySelectorAll("button, a")].every((b) => !b.offsetParent || (b.getBoundingClientRect().left >= 0 && b.getBoundingClientRect().right <= innerWidth)));
       check("French texts", $(".rideau-hero-play").textContent.trim() === "Lecture" && $(".rideau-hero-more").textContent === "Plus d’infos");
       check("the curtain is gone", await until(() => !$(".rideau-curtain")));
       check("play button is readable", contrast(".rideau-hero-play") > 7);
@@ -84,6 +85,8 @@
       check("the player's bar uses the accent colour", style(".osdPositionSlider").color === "rgb(217, 179, 108)");
       check("the player keeps its own header", style(".skinHeader").backgroundImage.includes("rgba(16, 16, 16, 0.75)") && style(".skinHeader", "::before").content === "none");
 
+      check("the trailer is gone during a film", !$(".rideau-hero-trailer"));
+
       // Back home: a finished film leaves the hero
       ITEMS[1].UserData.Played = true;
       await go("#/home"); await until(() => document.querySelectorAll(".rideau-hero-pick").length === 4);
@@ -124,6 +127,70 @@
       // Side by side with the two other plugins
       check("every name of the plugin carries its prefix", [...hero()?.querySelectorAll("[class]") || []].every((el) => /rideau|material-icons|is-rating/.test(el.className.baseVal ?? el.className)));
     },
+    async trailer() {
+      const told = [];
+      let time = 0;
+      addEventListener("message", ({ data }) => { const m = JSON.parse(data); if (m.event === "told") told.push(m); if (m.info?.currentTime) time = m.info.currentTime; });
+      const frame = () => $("iframe.rideau-hero-trailer");
+      const jump = (to) => frame().contentWindow.postMessage(JSON.stringify({ event: "x", func: "seekTo", args: [to] }), "*");
+      const said = (func, arg) => told.some((m) => m.func === func && (arg === undefined || m.args[0] === arg));
+      await ready();
+      check("the trailer starts by itself, muted", await until(() => hero().classList.contains("is-playing")) && frame().src.includes("mute=1") && frame().src.includes("autoplay=1"));
+      const covered = () => !hero().classList.contains("is-playing");
+      check("the player is 4K and fills the hero", frame().width === "3840" && frame().getBoundingClientRect().width >= innerWidth && frame().getBoundingClientRect().height >= box(".rideau-hero").height);
+      check("YouTube gets the referrer it needs", frame().referrerPolicy === "strict-origin-when-cross-origin");
+      check("the intro is skipped", await until(() => said("seekTo", 5)));
+      await wait(1100); jump(19.8);
+      check("a sponsor is skipped", await until(() => said("seekTo", 25)));
+      check("the picture covers YouTube's own signs after a jump", await until(covered) && await until(() => !covered()));
+      await wait(1100); jump(30);
+      await wait(700);
+      check("segments that are not skips play", time > 30 && time < 32, time);
+      check("the mark under the title shows the progress", Math.abs($('.rideau-hero-pick[aria-pressed="true"]').style.getPropertyValue("--rideau-progress") - 0.51) < 0.03);
+      $(".rideau-hero-sound").click();
+      check("sound on", await until(() => said("unMute")) && $(".rideau-hero-sound").getAttribute("aria-pressed") === "true" && localStorage.getItem("rideau-sound") === "on");
+      $(".rideau-hero-sound").click();
+      $(".rideau-hero-pause").click();
+      check("pause shows the picture", await until(() => said("pauseVideo")) && !hero().classList.contains("is-playing"));
+      told.length = 0;
+      $(".rideau-hero-pause").click();
+      check("and play goes on", await until(() => said("playVideo")) && await until(() => !covered()));
+      told.length = 0;
+      scrollTo(0, 800);
+      check("it pauses out of sight", await until(() => said("pauseVideo")));
+      scrollTo(0, 0);
+      check("and goes on in sight", await until(() => said("playVideo")));
+      jump(49.9);
+      check("the ending leads to the next title", await until(() => hero().dataset.current === "film1"));
+      check("a refused video gives way to the next one", await until(() => frame()?.src.includes("aqz-KE-bpKQ") && hero().classList.contains("is-playing")));
+      await go("#/details?id=film1");
+      check("leaving the page takes the trailer away", !$(".rideau-hero-trailer"));
+      await go("#/home");
+      check("coming back starts it again", await until(() => hero().classList.contains("is-playing")));
+      let stopped = false;
+      $(".rideau-hero-play").addEventListener("click", () => { stopped = !frame(); });
+      $(".rideau-hero-play").click();
+      check("Play silences the trailer at once", stopped);
+    },
+    async file() {
+      await ready();
+      check("a file on the server comes before YouTube", await until(() => hero().classList.contains("is-playing")) && $(".rideau-hero-trailer").tagName === "VIDEO" && $(".rideau-hero-trailer").muted);
+      check("its end leads to the next title", await until(() => hero().dataset.current === "film1"));
+    },
+    async brokenfile() {
+      await ready();
+      check("YouTube steps in", await until(() => $("iframe.rideau-hero-trailer") && hero().classList.contains("is-playing")));
+    },
+    async notrailer() {
+      await ready(); await wait(600);
+      check("a still hero without trailer buttons", !$(".rideau-hero-trailer") && !$(".rideau-hero-pause").offsetParent && !$(".rideau-hero-sound").offsetParent && style(".rideau-hero-picture").animationName === "none");
+    },
+    async plaintrailer() {
+      await ready();
+      await until(() => hero().classList.contains("is-playing")); await wait(800);
+      check("a smaller player", $("iframe.rideau-hero-trailer").width === "1920");
+      check("SponsorBlock is not asked", !performance.getEntriesByType("resource").some((r) => r.name.includes("sponsor")));
+    },
     async picture() {
       await ready();
       check("a 4K screen gets a 4K picture", images()[0].maxWidth === 3840, images()[0].maxWidth);
@@ -131,6 +198,10 @@
     },
     async still() {
       check("the hero opens", await ready());
+      await wait(500);
+      check("no trailer until the user asks", !$(".rideau-hero-trailer") && $(".rideau-hero-pause").title === "Lancer la bande-annonce");
+      $(".rideau-hero-pause").click();
+      check("and then it plays", await until(() => hero().classList.contains("is-playing")));
       await until(() => $(".section1 .card"));
       check("no curtain, no fade, no zoom", style(".rideau-hero-picture").transitionDuration === "0s" && (!$(".rideau-curtain") || style(".rideau-curtain").display === "none") && style(".homePage").animationName === "none" && style(".section1 .cardImageContainer").transitionDuration === "0s");
     },

@@ -10,6 +10,15 @@
 }
 .rideau-hero-picture { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; opacity: 0; transition: opacity .7s ease; }
 .rideau-hero-picture.is-shown { opacity: 1; }
+.can-move .rideau-hero-picture { animation: rideau-drift 24s ease-in-out infinite alternate; }
+.can-move.is-still .rideau-hero-picture,
+.can-move.is-playing .rideau-hero-picture { animation-play-state: paused; }
+@keyframes rideau-drift { to { transform: scale(1.1); } }
+
+.rideau-hero-trailer { position: absolute; border: 0; opacity: 0; pointer-events: none; transition: opacity 1s ease; }
+.is-playing .rideau-hero-trailer { opacity: 1; }
+iframe.rideau-hero-trailer { top: 50%; left: 50%; }
+video.rideau-hero-trailer { top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .rideau-hero-media::after {
   content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
   background: linear-gradient(90deg, rgba(12, 9, 11, .86) 0%, rgba(12, 9, 11, .55) 32%, rgba(12, 9, 11, 0) 66%), linear-gradient(0deg, rgba(12, 9, 11, .6), rgba(12, 9, 11, 0) 45%);
@@ -46,6 +55,10 @@
 .rideau-hero-more { margin: 0 .8em; }
 .rideau-hero-play { padding: 0 1.5em 0 1.1em; background: var(--rideau-ivory); color: var(--rideau-night); }
 .rideau-hero-play .material-icons { font-size: 1.9em; margin-right: .2em; }
+.rideau-hero-round { justify-content: center; width: 3.1em; padding: 0; border-radius: 50%; margin-right: .6em; }
+.rideau-hero-round .material-icons { font-size: 1.5em; }
+.rideau-hero:not(.can-move) .rideau-hero-round,
+.rideau-hero:not(.has-sound) .rideau-hero-sound { display: none; }
 
 /* The programme: every title on show, the current one raised */
 .rideau-hero-picks { display: flex; flex-shrink: 0; margin: 0 0 0 2em; }
@@ -55,7 +68,7 @@
 }
 .rideau-hero-pick img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rideau-hero-pick[aria-pressed="true"] { opacity: 1; transform: translateY(-.6em); }
-.rideau-hero-pick[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .25em; background: var(--rideau-accent); }
+.rideau-hero-pick[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .25em; background: var(--rideau-accent); transform: scaleX(var(--rideau-progress, 1)); transform-origin: 0 50%; transition: transform .3s linear; }
 
 @media (hover: hover) and (pointer: fine) {
   .rideau-hero-button:hover { background: rgba(70, 54, 62, .92); }
@@ -83,6 +96,9 @@
   .rideau-hero-media::after { background: linear-gradient(0deg, rgba(12, 9, 11, .95) 8%, rgba(12, 9, 11, .6) 48%, rgba(12, 9, 11, 0) 78%); }
   .rideau-hero-button { flex: 1 1 0; justify-content: center; }
   .rideau-hero-more { margin: 0; }
+  .rideau-hero-text { position: relative; }
+  .rideau-hero-round { position: absolute; right: 0; bottom: 100%; margin: 0 0 .8em; }
+  .rideau-hero-sound { right: 3.7em; }
   .rideau-hero-play { margin: 0 .7em 0 0; }
   [dir="rtl"] .rideau-hero-play { margin: 0 0 0 .7em; }
 }
@@ -94,6 +110,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .rideau-curtain { display: none; }
+  .can-move .rideau-hero-picture { animation: none; }
   .rideau-hero *,
   .rideau-hero .rideau-hero-body { transition: none; }
 }

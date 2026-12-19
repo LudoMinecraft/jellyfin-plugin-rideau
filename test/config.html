@@ -4,7 +4,7 @@
 <head><meta charset="utf-8"><title>Réglages</title><link rel="stylesheet" href="jellyfin/app.css"><link rel="stylesheet" href="jellyfin/theme.css"></head>
 <body>
   <script>
-    let saved = { Hero: true, Palette: true, Cards: true, Header: false, Details: true, Login: true, Skeletons: true, Transitions: true, AccentColor: "#d9b36c" }, savedId;
+    let saved = { Hero: true, Trailers: true, Trailers4K: true, SponsorBlock: true, Palette: true, Cards: true, Header: false, Details: true, Login: true, Skeletons: true, Transitions: true, AccentColor: "#d9b36c" }, savedId;
     window.ApiClient = { getPluginConfiguration: async () => ({ ...saved }), updatePluginConfiguration: async (id, config) => { savedId = id; saved = config; } };
     window.Dashboard = { showLoadingMsg() {}, hideLoadingMsg() {}, processPluginConfigurationUpdateResult: () => { window.done = true; } };
     fetch("configPage.html").then((r) => r.text()).then((html) => {

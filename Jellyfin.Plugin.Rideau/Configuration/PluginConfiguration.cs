@@ -10,6 +10,15 @@ public class PluginConfiguration : BasePluginConfiguration
     /// <summary>Gets or sets a value indicating whether the home page opens on a featured title.</summary>
     public bool Hero { get; set; } = true;
 
+    /// <summary>Gets or sets a value indicating whether the featured title plays its trailer.</summary>
+    public bool Trailers { get; set; } = true;
+
+    /// <summary>Gets or sets a value indicating whether trailers from YouTube are asked for in 4K.</summary>
+    public bool Trailers4K { get; set; } = true;
+
+    /// <summary>Gets or sets a value indicating whether SponsorBlock is asked which parts of a trailer to skip.</summary>
+    public bool SponsorBlock { get; set; } = true;
+
     /// <summary>Gets or sets a value indicating whether the colour palette is applied.</summary>
     public bool Palette { get; set; } = true;
 

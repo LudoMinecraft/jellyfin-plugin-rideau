@@ -14,10 +14,12 @@ const types = { ".js": "application/javascript", ".css": "text/css", ".html": "t
 const tags = [...read(plugin, "ScriptInjector.cs").matchAll(/Tag = "(<.*)";/g)].map((m) => m[1].replaceAll('\\"', '"').replace("../", "/"));
 const parts = [...read(plugin, "Helpers/Bundle.cs").matchAll(/\("([\w.]+)", config\.(\w+)\)/g)].map((m) => [m[1], m[2]]);
 
+const switches = [...read(plugin, "Helpers/Bundle.cs").matchAll(/(\w+) = config\.(\w+)/g)].map((m) => [m[1], m[2]]);
+
 const isOn = (query, name) => query.get(name) !== "false";
 const bundle = {
   css: (query) => `:root{--rideau-accent:${query.get("AccentColor") || "#d9b36c"}}\n` + read(plugin, "Web/base.css") + parts.filter(([, name]) => isOn(query, name)).map(([file]) => read(plugin, "Web", file)).join(""),
-  js: (query) => `window.RideauConfig={hero:${isOn(query, "Hero")}};\n` + read(plugin, "Web/rideau.js")
+  js: (query) => `window.RideauConfig=${JSON.stringify(Object.fromEntries(switches.map(([key, name]) => [key, isOn(query, name)])))};\n` + read(plugin, "Web/rideau.js")
 };
 
 export function start(port) {
@@ -26,6 +28,7 @@ export function start(port) {
     const path = normalize(decodeURIComponent(url.pathname)).replaceAll("\\", "/");
     try {
       let body;
+      if (path === "/Videos/trailer/stream") return res.writeHead(200, { "Content-Type": "video/webm" }).end(readFileSync(join(here, "trailer.webm")));
       if (path.startsWith("/Rideau/rideau.")) body = bundle[extname(path).slice(1)](url.searchParams);
       else if (path === "/configPage.html") body = read(plugin, "Configuration/configPage.html");
       else body = read(here, path === "/" ? "index.html" : path);

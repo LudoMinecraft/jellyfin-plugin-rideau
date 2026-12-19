@@ -1,0 +1,7 @@
+/* Runs each time Jellyfin takes "hide" off a page. Opacity only, and nothing on the player or the dashboard. */
+@media (prefers-reduced-motion: no-preference) {
+  .page:not(#videoOsdPage):not(.type-interior) { animation: rideau-page .35s ease-out; }
+}
+@keyframes rideau-page {
+  from { opacity: 0; }
+}

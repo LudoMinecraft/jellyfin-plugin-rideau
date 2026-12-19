@@ -1,0 +1,21 @@
+/* Rows of empty cards until the first real one is there. Browsers without :has() (older TVs) skip this rule.
+   It ends by itself after 12 s, should a library have nothing to show. */
+.homePage #homeTab > .sections:not(:has(.card, .centerMessage))::before {
+  --bar: linear-gradient(var(--rideau-fold-light), var(--rideau-fold-light));
+  --card: repeating-linear-gradient(90deg, var(--rideau-fold) 0, var(--rideau-fold) 18em, transparent 18em, transparent 19.2em);
+  content: ""; display: block; height: 34em; margin: 1.5em 3.3% 0; pointer-events: none; opacity: 0;
+  background: var(--bar) 0 0 / 11em 1.3em no-repeat, var(--card) 0 2.6em / 100% 10.1em no-repeat, var(--bar) 0 16.5em / 14em 1.3em no-repeat, var(--card) 0 19.1em / 100% 10.1em no-repeat;
+  animation: rideau-breathe 1.8s ease-in-out .15s 7;
+}
+[dir="rtl"] .homePage #homeTab > .sections::before { transform: scaleX(-1); }
+@keyframes rideau-breathe {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}
+@keyframes rideau-still {
+  from { opacity: .7; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .homePage #homeTab > .sections:not(:has(.card, .centerMessage))::before { animation: rideau-still 12s step-end; }
+}

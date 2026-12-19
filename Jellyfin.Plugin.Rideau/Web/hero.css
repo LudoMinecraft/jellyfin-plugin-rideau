@@ -1,0 +1,99 @@
+/* The hero takes the space the page keeps free under the header. Favorites still needs it. */
+:root .homePage.libraryPage.rideau-has-hero { padding-top: 0 !important; }
+.rideau-has-hero #favoritesTab { padding-top: 7.5em; }
+
+.rideau-hero { position: relative; height: 76vh; min-height: 32em; max-height: 60vw; margin-bottom: .5em; color: var(--rideau-ivory); text-shadow: 0 0 1.2em rgba(12, 9, 11, .5); contain: layout style; }
+.rideau-hero * { box-sizing: border-box; }
+.rideau-hero-media {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; background: var(--rideau-fold);
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent); mask-image: linear-gradient(180deg, #000 58%, transparent);
+}
+.rideau-hero-picture { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; opacity: 0; transition: opacity .7s ease; }
+.rideau-hero-picture.is-shown { opacity: 1; }
+.rideau-hero-media::after {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, rgba(12, 9, 11, .86) 0%, rgba(12, 9, 11, .55) 32%, rgba(12, 9, 11, 0) 66%), linear-gradient(0deg, rgba(12, 9, 11, .6), rgba(12, 9, 11, 0) 45%);
+}
+[dir="rtl"] .rideau-hero-media::after { transform: scaleX(-1); }
+
+/* The curtain: two velvet panels, drawn aside once, when the first picture is ready */
+.rideau-curtain {
+  position: absolute; z-index: 1; top: 0; bottom: 0; width: 50.2%; transition: transform 1.1s cubic-bezier(.7, 0, .2, 1);
+  background: repeating-linear-gradient(90deg, #2b0f18 0, #54202f 1.1em, #6a2a3b 1.7em, #3a1520 3em, #2b0f18 3.8em);
+}
+.rideau-curtain-left { left: 0; transform-origin: 0 50%; }
+.rideau-curtain-right { right: 0; transform-origin: 100% 50%; }
+.is-raised > .rideau-curtain { transform: scaleX(0); }
+
+.rideau-hero .rideau-hero-body { position: absolute; z-index: 2; left: 3.3%; right: 3.3%; bottom: 3.2em; margin: 0; display: flex; align-items: flex-end; justify-content: space-between; transition: opacity .3s ease; }
+.rideau-hero.is-waiting .rideau-hero-body { opacity: 0; }
+.rideau-hero-text { flex: 0 1 38em; min-width: 0; }
+.rideau-hero-title { margin: 0 0 .45em; font-size: 3.4em; font-weight: 700; line-height: 1.04; letter-spacing: -.025em; }
+.rideau-hero-title img { display: block; max-width: 8em; max-height: 2.6em; object-fit: contain; object-position: 0 100%; filter: drop-shadow(0 0 .25em rgba(12, 9, 11, .6)); }
+[dir="rtl"] .rideau-hero-title img { object-position: 100% 100%; }
+.rideau-hero-facts { display: flex; flex-wrap: wrap; margin: 0 0 .7em; font-weight: 600; }
+.rideau-hero-facts span { margin-right: 1.2em; }
+[dir="rtl"] .rideau-hero-facts span { margin: 0 0 0 1.2em; }
+.rideau-hero-facts .is-rating { color: var(--rideau-accent); }
+.rideau-hero-overview { margin: 0; max-width: 36em; font-size: 1.05em; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+
+.rideau-hero-actions { display: flex; margin-top: 1.4em; }
+.rideau-hero-button {
+  display: inline-flex; align-items: center; height: 3.1em; padding: 0 1.5em; border: 0; border-radius: .45em; outline: 0;
+  font: inherit; font-weight: 700; text-shadow: none; text-decoration: none; white-space: nowrap; cursor: pointer;
+  background: rgba(44, 33, 39, .82); color: var(--rideau-ivory); transition: transform .2s var(--rideau-ease), background-color .2s;
+}
+.rideau-hero-more { margin: 0 .8em; }
+.rideau-hero-play { padding: 0 1.5em 0 1.1em; background: var(--rideau-ivory); color: var(--rideau-night); }
+.rideau-hero-play .material-icons { font-size: 1.9em; margin-right: .2em; }
+
+/* The programme: every title on show, the current one raised */
+.rideau-hero-picks { display: flex; flex-shrink: 0; margin: 0 0 0 2em; }
+.rideau-hero-pick {
+  position: relative; display: block; width: 5.2em; height: 7.8em; margin: 0 0 0 .7em; padding: 0; border: 0; border-radius: .35em; outline: 0; overflow: hidden;
+  font-size: inherit; cursor: pointer; background: var(--rideau-fold-light); opacity: .62; transition: transform .25s var(--rideau-ease), opacity .25s;
+}
+.rideau-hero-pick img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rideau-hero-pick[aria-pressed="true"] { opacity: 1; transform: translateY(-.6em); }
+.rideau-hero-pick[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .25em; background: var(--rideau-accent); }
+
+@media (hover: hover) and (pointer: fine) {
+  .rideau-hero-button:hover { background: rgba(70, 54, 62, .92); }
+  .rideau-hero-play:hover { background: #fff; }
+  .rideau-hero-pick:hover { opacity: 1; }
+}
+.rideau-hero-button:focus-visible,
+.rideau-hero-pick:focus-visible { opacity: 1; box-shadow: 0 0 0 .18em var(--rideau-night), 0 0 0 .4em var(--rideau-accent); }
+.layout-tv .rideau-hero-button:focus,
+.layout-tv .rideau-hero-pick:focus { opacity: 1; box-shadow: 0 0 0 .18em var(--rideau-night), 0 0 0 .4em var(--rideau-accent); transform: scale(1.06); }
+
+.layout-tv .rideau-hero { height: 80vh; min-height: 0; }
+.layout-tv .rideau-hero-title { font-size: 2.8em; }
+
+@media (max-width: 62em) {
+  .rideau-hero { max-height: none; }
+  .rideau-hero .rideau-hero-body { display: block; }
+  .rideau-hero-picks { margin: 1.5em 0 0 -.7em; }
+  .rideau-hero-pick { width: 3.6em; height: 5.4em; }
+  .rideau-hero-title { font-size: 2.5em; }
+}
+@media (max-width: 40em) {
+  .rideau-hero { height: 84vh; max-height: 46em; }
+  .rideau-hero .rideau-hero-body { left: 5%; right: 5%; bottom: 2em; }
+  .rideau-hero-media::after { background: linear-gradient(0deg, rgba(12, 9, 11, .95) 8%, rgba(12, 9, 11, .6) 48%, rgba(12, 9, 11, 0) 78%); }
+  .rideau-hero-button { flex: 1 1 0; justify-content: center; }
+  .rideau-hero-more { margin: 0; }
+  .rideau-hero-play { margin: 0 .7em 0 0; }
+  [dir="rtl"] .rideau-hero-play { margin: 0 0 0 .7em; }
+}
+@media (max-height: 30em) and (orientation: landscape) {
+  .rideau-hero { height: 100vh; min-height: 17em; }
+  .rideau-hero .rideau-hero-body { display: flex; bottom: 1em; }
+  .rideau-hero-overview { -webkit-line-clamp: 2; }
+  .rideau-hero-title { font-size: 1.8em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rideau-curtain { display: none; }
+  .rideau-hero *,
+  .rideau-hero .rideau-hero-body { transition: none; }
+}

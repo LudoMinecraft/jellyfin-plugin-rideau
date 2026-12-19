@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- The real settings page with a stand-in for the Jellyfin dashboard -->
+<html class="layout-desktop" dir="ltr" lang="fr">
+<head><meta charset="utf-8"><title>Réglages</title><link rel="stylesheet" href="jellyfin/app.css"><link rel="stylesheet" href="jellyfin/theme.css"></head>
+<body>
+  <script>
+    let saved = { Hero: true, Palette: true, Cards: true, Header: false, Details: true, Login: true, Skeletons: true, Transitions: true, AccentColor: "#d9b36c" }, savedId;
+    window.ApiClient = { getPluginConfiguration: async () => ({ ...saved }), updatePluginConfiguration: async (id, config) => { savedId = id; saved = config; } };
+    window.Dashboard = { showLoadingMsg() {}, hideLoadingMsg() {}, processPluginConfigurationUpdateResult: () => { window.done = true; } };
+    fetch("configPage.html").then((r) => r.text()).then((html) => {
+      document.body.append(document.createRange().createContextualFragment(new DOMParser().parseFromString(html, "text/html").body.innerHTML));
+      const page = document.querySelector("#RideauConfigPage");
+      page.style.padding = "2em 4em";
+      // What Jellyfin's custom elements add
+      page.querySelectorAll('[is="emby-checkbox"]').forEach((c) => { c.classList.add("emby-checkbox"); c.parentNode.classList.add("emby-checkbox-label"); c.nextElementSibling.classList.add("checkboxLabel"); c.nextElementSibling.insertAdjacentHTML("afterend", '<span class="checkboxOutline"><svg class="checkboxIcon checkboxIcon-checked" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span>'); });
+      page.querySelectorAll('[is="emby-button"]').forEach((b) => b.classList.add("emby-button"));
+      page.dispatchEvent(new Event("pageshow"));
+    });
+    async function checkConfig() {
+      const lines = [], $ = (s) => document.querySelector(s), check = (name, ok) => lines.push(`${ok ? "PASS" : "FAIL"}  ${name}`);
+      check("shows the stored settings", $("#Hero").checked && !$("#Header").checked && $("#AccentColor").value === "#d9b36c");
+      check("is in French for a French user", document.body.innerText.includes("Couleur d’accent"));
+      $("#Hero").checked = false; $("#AccentColor").value = "#88aaff"; $("#RideauConfigForm").requestSubmit();
+      await new Promise((f) => setTimeout(f, 100));
+      check("saves the settings under the plugin's GUID", window.done && saved.Hero === false && saved.Cards === true && saved.AccentColor === "#88aaff" && /^f0180e11-/.test(savedId));
+      $("#RideauResetAccent").click();
+      check("brass comes back", $("#AccentColor").value === "#d9b36c");
+      $("#Hero").checked = true;
+      return lines;
+    }
+  </script>
+</body>
+</html>

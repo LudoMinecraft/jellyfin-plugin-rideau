@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rideau</title>
+</head>
+<body>
+  <div id="RideauConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+    <style>
+      #RideauConfigPage .rideau-accent-row { display: flex; align-items: center; margin: 2em 0; }
+      #RideauConfigPage #AccentColor { width: 4em; height: 2.6em; margin: 0 1em 0 0; padding: .2em; border: 0; border-radius: .3em; background: rgba(255, 255, 255, .12); cursor: pointer; }
+      #RideauConfigPage .rideau-accent-row .emby-button { margin: 0 0 0 auto; }
+    </style>
+    <div data-role="content">
+      <div class="content-primary">
+        <form id="RideauConfigForm">
+          <h2 class="sectionTitle">Rideau</h2>
+          <p data-fr="Chaque amélioration se coupe séparément. Rechargez la page de Jellyfin après l’enregistrement.">Each improvement has its own switch. Reload Jellyfin in the browser after saving.</p>
+
+          <div class="checkboxContainer checkboxContainer-withDescription">
+            <label><input is="emby-checkbox" type="checkbox" id="Hero"><span data-fr="À l’affiche">Now showing</span></label>
+            <div class="fieldDescription checkboxFieldDescription" data-fr="L’accueil s’ouvre sur un film ou une série pas encore vus, avec quatre autres titres à choisir.">The home page opens on a film or series you have not seen, with four more to choose from.</div>
+          </div>
+          <div class="checkboxContainer checkboxContainer-withDescription">
+            <label><input is="emby-checkbox" type="checkbox" id="Palette"><span data-fr="Couleurs">Colours</span></label>
+            <div class="fieldDescription checkboxFieldDescription" data-fr="Noir velours, ivoire et laiton à la place du gris et du bleu, lecteur compris. Prévu pour le thème sombre.">Velvet black, ivory and brass instead of grey and blue, player included. Made for the dark theme.</div>
+          </div>
+          <div class="checkboxContainer checkboxContainer-withDescription">
+            <label><input is="emby-checkbox" type="checkbox" id="Cards"><span data-fr="Cartes">Cards</span></label>
+            <div class="fieldDescription checkboxFieldDescription" data-fr="Coins arrondis, survol discret, position visible au clavier et à la télécommande.">Rounded corners, a quiet hover, and a visible position for keyboard and remote.</div>
+          </div>
+          <div class="checkboxContainer checkboxContainer-withDescription">
+            <label><input is="emby-checkbox" type="checkbox" id="Header"><span data-fr="En-tête transparent">Transparent header</span></label>
+            <div class="fieldDescription checkboxFieldDescription" data-fr="L’en-tête laisse voir l’image en haut de page et se remplit au défilement.">The header shows the picture behind it at the top of a page and fills in when you scroll.</div>
+          </div>
+          <div class="checkboxContainer checkboxContainer-withDescription">
+            <label><input is="emby-checkbox" type="checkbox" id="Details"><span data-fr="Pages de détail">Detail pages</span></label>
+            <div class="fieldDescription checkboxFieldDescription" data-fr="L’image du film en plein écran, un titre plus grand, un bouton Lecture avec son nom.">The film’s picture fills the page, with a larger title and a Play button that says so.</div>
+          </div>
+          <div class="checkboxContainer checkboxContainer-withDescription">
+            <label><input is="emby-checkbox" type="checkbox" id="Login"><span data-fr="Page de connexion">Sign-in page</span></label>
+            <div class="fieldDescription checkboxFieldDescription" data-fr="Un panneau centré devant un rideau de velours, ou devant l’écran d’accueil de votre serveur.">A centred panel in front of a velvet curtain, or of your server’s splash screen.</div>
+          </div>
+          <div class="checkboxContainer checkboxContainer-withDescription">
+            <label><input is="emby-checkbox" type="checkbox" id="Skeletons"><span data-fr="Silhouettes de chargement">Loading placeholders</span></label>
+            <div class="fieldDescription checkboxFieldDescription" data-fr="Des cartes vides tiennent la place pendant que l’accueil se charge.">Empty cards hold the space while the home page loads.</div>
+          </div>
+          <div class="checkboxContainer checkboxContainer-withDescription">
+            <label><input is="emby-checkbox" type="checkbox" id="Transitions"><span data-fr="Fondu entre les pages">Fade between pages</span></label>
+          </div>
+
+          <div class="rideau-accent-row">
+            <input type="color" id="AccentColor">
+            <label for="AccentColor" data-fr="Couleur d’accent">Accent colour</label>
+            <button is="emby-button" type="button" class="button-flat" id="RideauResetAccent" data-fr="Remettre le laiton">Back to brass</button>
+          </div>
+
+          <button is="emby-button" type="submit" class="raised button-submit block"><span data-fr="Enregistrer">Save</span></button>
+        </form>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var id = "f0180e11-1c5f-4454-8ef6-afbe710689ee";
+        var page = document.querySelector("#RideauConfigPage");
+        var switches = ["Hero", "Palette", "Cards", "Header", "Details", "Login", "Skeletons", "Transitions"];
+        var accent = page.querySelector("#AccentColor");
+
+        if (/^fr/i.test(document.documentElement.lang || navigator.language)) {
+          page.querySelectorAll("[data-fr]").forEach(function (el) { el.textContent = el.getAttribute("data-fr"); });
+        }
+
+        page.addEventListener("pageshow", function () {
+          Dashboard.showLoadingMsg();
+          ApiClient.getPluginConfiguration(id).then(function (config) {
+            switches.forEach(function (name) { page.querySelector("#" + name).checked = config[name]; });
+            accent.value = config.AccentColor;
+            Dashboard.hideLoadingMsg();
+          });
+        });
+
+        page.querySelector("#RideauResetAccent").addEventListener("click", function () { accent.value = "#d9b36c"; });
+
+        page.querySelector("#RideauConfigForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          Dashboard.showLoadingMsg();
+          ApiClient.getPluginConfiguration(id).then(function (config) {
+            switches.forEach(function (name) { config[name] = page.querySelector("#" + name).checked; });
+            config.AccentColor = accent.value;
+            return ApiClient.updatePluginConfiguration(id, config);
+          }).then(Dashboard.processPluginConfigurationUpdateResult);
+        });
+      })();
+    </script>
+  </div>
+</body>
+</html>

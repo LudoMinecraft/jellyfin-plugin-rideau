@@ -1,0 +1,4382 @@
+/* Generated from jellyfin-web (GPL-2.0-or-later) by test/import-jellyfin.mjs. Do not edit. */
+/* styles/site */
+
+@keyframes fadein {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.splashLogo {
+    animation: fadein 0.5s;
+    width: 30%;
+    height: 30%;
+    background-image: none;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@media screen
+    and (min-device-width: 992px) {
+    .splashLogo {
+        background-image: none;
+    }
+}
+
+html {
+    margin: 0; padding: 0; height: 100%;
+
+    /* Set the default font for cases we don't load the brand font */
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.35;
+}
+
+body {
+    margin: 0; padding: 0; height: 100%;
+    overflow-x: hidden;
+    background-color: transparent !important;
+    -webkit-font-smoothing: antialiased;
+}
+
+.clipForScreenReader {
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+}
+
+.material-icons {
+    /* Fix font ligatures on older WebOS versions */
+    font-feature-settings: "liga";
+}
+
+.backgroundContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    contain: strict;
+}
+
+.layout-mobile,
+.layout-tv {
+    -webkit-touch-callout: none;
+    user-select: none;
+}
+
+.mainAnimatedPage {
+    contain: style size !important;
+}
+
+.pageContainer {
+    overflow-x: visible !important;
+}
+
+.bodyWithPopupOpen {
+    overflow-y: hidden !important;
+}
+
+div[data-role="page"] {
+    outline: 0;
+}
+
+.pageTitle {
+    margin-top: 0;
+    font-family: inherit;
+}
+
+.fieldDescription {
+    padding-left: 0.15em;
+    font-weight: 400;
+    white-space: normal !important;
+
+    + .fieldDescription {
+        margin-top: 0.3em;
+    }
+}
+
+.content-primary,
+.padded-bottom-page,
+.page,
+.pageWithAbsoluteTabs .pageTabContent {
+    /* provides room for the music controls */
+    padding-bottom: 5em !important;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 5em) !important;
+}
+
+.readOnlyContent {
+    @media all and (min-width: 50em) {
+        max-width: 54em;
+    }
+}
+
+form {
+    @media all and (min-width: 50em) {
+        max-width: 54em;
+    }
+}
+
+.mediaInfoContent {
+    margin-left: auto;
+    margin-right: auto;
+    width: 85%;
+}
+
+.headroom {
+    will-change: transform;
+    transition: transform 200ms linear;
+
+    
+
+    
+}
+
+.drawerContent {
+    /* make sure the bottom of the drawer is visible when music is playing */
+    padding-bottom: 4em;
+}
+
+.force-scroll {
+    overflow-y: scroll;
+}
+
+.hide-scroll {
+    overflow-y: hidden;
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.margin-auto-x {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.margin-auto-y {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+/* styles/fonts */
+
+html {
+    font-size: 93%;
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+h1 {
+    font-weight: 400; font-size: 1.8em;
+}
+
+h2 {
+    font-weight: 400; font-size: 1.5em;
+}
+
+h3 {
+    font-weight: 400; font-size: 1.17em;
+}
+
+.textarea-mono {
+    font-family:
+        ui-monospace,
+        Menlo,
+        Monaco,
+        "Cascadia Mono",
+        "Segoe UI Mono",
+        "Roboto Mono",
+        "Oxygen Mono",
+        "Ubuntu Mono",
+        "Source Code Pro",
+        "Fira Mono",
+        "Droid Sans Mono",
+        "Consolas",
+        "Courier New",
+        monospace !important;
+}
+
+.layout-tv {
+    /* Per WebOS and Tizen guidelines, fonts must be 20px minimum.
+       This takes the 16px baseline and multiplies it by 1.25 to get 20px. */
+    font-size: 125%;
+}
+
+.layout-mobile {
+    font-size: 90%;
+}
+
+/* styles/fonts.noto */
+
+
+html {
+    font-family: "Noto Sans", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", sans-serif;
+}
+
+html[lang|="ja"] {
+    font-family: "Noto Sans", "Noto Sans JP", "Noto Sans HK", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", sans-serif;
+}
+
+html[lang|="ko"] {
+    font-family: "Noto Sans", "Noto Sans KR", "Noto Sans HK", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", sans-serif;
+}
+
+html[lang|="zh-CN"] {
+    font-family: "Noto Sans", "Noto Sans SC", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans TC", sans-serif;
+}
+
+html[lang|="zh-TW"] {
+    font-family: "Noto Sans", "Noto Sans TC", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", sans-serif;
+}
+
+html[lang|="zh-HK"] {
+    font-family: "Noto Sans", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", sans-serif;
+}
+
+/* styles/flexstyles */
+.flex {
+    display: flex;
+}
+
+.inline-flex {
+    display: inline-flex;
+}
+
+.flex-direction-column {
+    flex-direction: column;
+}
+
+.flex-direction-row {
+    flex-direction: row;
+}
+
+.flex-grow {
+    flex-grow: 1;
+}
+
+.flex-shrink-zero {
+    flex-shrink: 0;
+}
+
+.align-items-center {
+    align-items: center;
+}
+
+.align-items-flex-start {
+    align-items: flex-start;
+}
+
+.align-items-flex-end {
+    align-items: flex-end;
+}
+
+.justify-content-center {
+    justify-content: center;
+}
+
+.justify-content-flex-end {
+    justify-content: flex-end;
+}
+
+.justify-content-space-between {
+    justify-content: space-between;
+}
+
+.flex-wrap-wrap {
+    flex-wrap: wrap;
+}
+
+.align-self-flex-end {
+    align-self: flex-end;
+}
+
+/* styles/scrollstyles */
+.scrollX {
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+}
+
+.smoothScrollX {
+    scroll-behavior: smooth;
+}
+
+.hiddenScrollX,
+.layout-tv .scrollX {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hiddenScrollX-forced {
+    overflow: -moz-scrollbars-none;
+}
+
+.hiddenScrollX::-webkit-scrollbar,
+.layout-tv .scrollX::-webkit-scrollbar {
+    height: 0 !important;
+    display: none;
+}
+
+.scrollY {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.smoothScrollY {
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+.hiddenScrollY,
+.layout-tv .smoothScrollY {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    /* Can't do this because it not only hides the scrollbar, but also prevents scrolling */
+
+    /* overflow: -moz-scrollbars-none; */
+}
+
+.hiddenScrollY-forced {
+    overflow: -moz-scrollbars-none;
+}
+
+.hiddenScrollY::-webkit-scrollbar,
+.layout-tv .smoothScrollY::-webkit-scrollbar,
+.layout-tv .scrollY::-webkit-scrollbar {
+    width: 0 !important;
+    display: none;
+}
+
+/* styles/librarybrowser */
+
+
+
+
+
+.headerUserImage,
+.navMenuOption,
+.pageTitle {
+    vertical-align: middle;
+}
+
+.detailButton,
+.itemLinks,
+.listPaging,
+.sectionTabs,
+.viewSettings {
+    text-align: center;
+}
+
+.headerSelectedPlayer,
+.itemMiscInfo,
+.navMenuOptionText {
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.libraryPage {
+    padding-top: 7em !important;
+}
+
+.itemDetailPage {
+    padding-top: 0 !important;
+}
+
+.layout-tv .itemDetailPage {
+    padding-top: 4.2em !important;
+}
+
+.standalonePage {
+    padding-top: 4.5em !important;
+}
+
+.wizardPage {
+    padding-top: 7em !important;
+}
+
+.libraryPage:not(.noSecondaryNavPage) {
+    padding-top: 7.5em !important;
+}
+
+.absolutePageTabContent {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    margin: 0 !important;
+    top: 6.9em !important;
+    transition: transform 0.2s ease-out;
+}
+
+.pageTabContent:not(.is-active) {
+    display: none !important;
+}
+
+.headerUserImage {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+    border-radius: 100em;
+    display: inline-block;
+}
+
+.headerUserButtonRound div {
+    border-radius: 100em;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.headerButton {
+    flex-shrink: 0;
+}
+
+.hideMainDrawer .mainDrawerButton {
+    display: none;
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    overflow: hidden;
+    justify-content: flex-start;
+}
+
+.headerRight {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.noHeaderRight .headerRight,
+.noHomeButtonHeader .headerHomeButton {
+    display: none !important;
+}
+
+.pageTitle {
+    display: inline-flex;
+    height: 1.7em;
+    align-items: center;
+    flex-shrink: 1;
+
+    [dir="ltr"] & {
+        margin: 0 0 0 0.5em;
+    }
+
+    [dir="rtl"] & {
+        margin: 0 0.5em 0 0;
+    }
+}
+
+.pageTitleWithDefaultLogo {
+    margin-top: 0;
+}
+
+.headerLeft,
+.skinHeader {
+    display: flex;
+}
+
+.detailButton,
+.skinHeader {
+    flex-direction: column;
+}
+
+.pageTitleWithLogo {
+    background-position: left center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 13.2em;
+
+    [dir='rtl'] & {
+        background-position: right center;
+    }
+}
+
+.skinHeader {
+    position: fixed;
+    right: 0;
+    left: 0;
+    z-index: 999;
+    top: 0;
+    border: 0;
+    display: flex;
+    flex-direction: column;
+    contain: layout style paint;
+    transition: background ease-in-out 0.5s;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-top: env(safe-area-inset-top);
+}
+
+.layout-tv .skinHeader {
+    /* In TV layout, it makes more sense to keep the top bar at the top of the page
+       Having it follow the view only makes us lose vertical space, while not being focusable */
+    position: relative;
+}
+
+.hiddenViewMenuBar .skinHeader {
+    display: none;
+}
+
+.headerTop {
+    padding: 0.54em 0;
+}
+
+.sectionTabs {
+    width: 100%;
+}
+
+.layout-tv .sectionTabs {
+    width: 55%;
+}
+
+.selectedMediaFolder {
+    background-color: #f2f2f2 !important;
+}
+
+.navMenuOption {
+    display: flex !important;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    flex-grow: 1;
+    font-weight: 400 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+
+    [dir="ltr"] & {
+        padding: 0.9em 0 0.9em 2.4em !important;
+    }
+
+    [dir="rtl"] & {
+        padding: 0.9em 2.4em 0.9em 0 !important;
+    }
+}
+
+.navMenuOptionIcon {
+    flex-shrink: 0;
+
+    [dir="ltr"] & {
+        margin-right: 1em;
+    }
+
+    [dir="rtl"] & {
+        margin-left: 1em;
+    }
+}
+
+.navMenuOptionText {
+    line-height: 1.35em;
+    white-space: nowrap;
+}
+
+.sidebarHeader {
+    font-size: 1em;
+    margin: 1em 0 0.5em;
+
+    [dir="ltr"] & {
+        padding-left: 1.2em;
+    }
+
+    [dir="rtl"] & {
+        padding-right: 1.2em;
+    }
+}
+
+.dashboardDocument .skinBody {
+    transition: left ease-in-out 0.3s, padding ease-in-out 0.3s;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+
+    [dir="rtl"] & {
+        transition: right ease-in-out 0.3s, padding ease-in-out 0.3s;
+    }
+
+    > .page {
+
+        pointer-events: all;
+    }
+}
+
+.centerMessage {
+    margin: auto;
+    width: 30%;
+    padding: 5em 0;
+    text-align: center;
+}
+
+.mainDrawer-scrollContainer {
+    padding-bottom: 10vh;
+}
+
+@media all and (min-width: 40em) {
+    .dashboardDocument .adminDrawerLogo,
+    .dashboardDocument .mainDrawerButton {
+        display: none !important;
+    }
+
+    .dashboardDocument .mainDrawer {
+        z-index: inherit !important;
+        left: 0 !important;
+        top: 0 !important;
+        transform: none !important;
+        box-shadow: none !important;
+        width: 20.205em !important;
+        font-size: 94%;
+
+        [dir="ltr"] & {
+            left: 0 !important;
+        }
+
+        [dir="rtl"] & {
+            right: 0 !important;
+        }
+    }
+
+    .dashboardDocument .mainDrawer-scrollContainer {
+        margin-top: 5em !important;
+    }
+
+    .dashboardDocument .skinBody {
+        [dir="ltr"] & {
+            left: 20em;
+        }
+
+        [dir="rtl"] & {
+            right: 20em;
+        }
+    }
+}
+
+@media all and (max-width: 100em) {
+    .withSectionTabs .headerTop {
+        padding-bottom: 0.55em;
+    }
+
+    .sectionTabs {
+        font-size: 83.5%;
+    }
+
+    .layout-tv .sectionTabs {
+        width: 100%;
+    }
+}
+
+@media all and (min-width: 100em) {
+    .headerTop {
+        padding: 0.8em 0.8em;
+    }
+
+    .headerTabs {
+        align-self: center;
+        width: auto;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        margin-top: -4.3em;
+    }
+
+    .libraryPage:not(.noSecondaryNavPage) {
+        padding-top: 4.6em !important;
+    }
+
+    .pageWithAbsoluteTabs:not(.noSecondaryNavPage) {
+        padding-top: 6.7em !important;
+    }
+
+    .absolutePageTabContent {
+        top: 5.7em !important;
+    }
+
+    .dashboardDocument .mainDrawer-scrollContainer {
+        margin-top: 4.65em !important;
+    }
+}
+
+.headerSelectedPlayer {
+    max-width: 10em;
+    white-space: nowrap;
+}
+
+@media all and (max-width: 37.5em) {
+    .headerSelectedPlayer {
+        display: none;
+    }
+}
+
+.hidingAnimatedTab {
+    visibility: hidden;
+}
+
+.headerArrowImage {
+    height: 20px;
+
+    [dir="ltr"] & {
+        margin-left: 0.5em;
+    }
+
+    [dir="rtl"] & {
+        margin-right: 0.5em;
+    }
+}
+
+.backdropContainer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+}
+
+.libraryPage .header {
+    padding-bottom: 0;
+}
+
+.flexPageTabContent.is-active {
+    display: flex !important;
+}
+
+.viewSettings {
+    margin: 0 0 0.25em;
+}
+
+.listTopPaging,
+.viewControls {
+    display: inline-block;
+}
+
+.viewControls + .listTopPaging {
+    [dir="ltr"] & {
+        margin-left: 0.5em !important;
+    }
+
+    [dir="rtl"] & {
+        margin-right: 0.5em !important;
+    }
+}
+
+.criticReview {
+    margin: 1.5em 0;
+    background: #222;
+    border-radius: 0.3em;
+    position: relative;
+
+    [dir="ltr"] & {
+        padding: 0.8em 0.8em 0.8em 3em;
+    }
+
+    [dir="rtl"] & {
+        padding: 0.8em 3em 0.8em 0.8em;
+    }
+}
+
+.detailLogo {
+    width: 25vw;
+    height: 16vh;
+    position: absolute;
+    top: 10vh;
+    right: 25vw;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center center;
+
+    [dir="rtl"] & {
+        left: 25vw;
+        right: unset;
+    }
+
+    .layout-mobile &,
+    .layout-tv & {
+        display: none;
+    }
+
+    @media all and (max-width: 68.75em) {
+        display: none;
+    }
+}
+
+.criticReview:first-child {
+    margin-top: 0.5em;
+}
+
+.criticReview img {
+    width: 2.4em;
+}
+
+.criticRatingScore {
+    margin-bottom: 0.5em;
+}
+
+.itemTag {
+    display: inline-block;
+    margin-right: 1em;
+}
+
+.itemOverview {
+    white-space: pre-wrap;
+}
+
+.itemLinks {
+    padding: 0;
+}
+
+.itemLinks p {
+    margin: 0.5em 0;
+}
+
+.reviewLink,
+.reviewerName {
+    margin-top: 0.5em;
+}
+
+.reviewerName {
+    color: #ccc;
+}
+
+.reviewDate {
+    [dir="ltr"] & {
+        margin-left: 1em;
+    }
+
+    [dir="rtl"] & {
+        margin-right: 1em;
+    }
+}
+
+.reviewScore {
+    position: absolute;
+
+    [dir="ltr"] & {
+        left: 0.8em;
+    }
+
+    [dir="rtl"] & {
+        right: 0.8em;
+    }
+}
+
+.itemBackdrop {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    height: 40vh;
+    position: relative;
+    animation: backdrop-fadein 800ms ease-in normal both;
+
+    .layout-mobile & {
+        background-attachment: initial;
+        background-position: top center;
+        margin-top: 3rem;
+
+        @media all and (orientation: portrait) and (max-width: 40em) {
+            height: 30vh;
+        }
+    }
+
+    .layout-tv & {
+        display: none;
+    }
+}
+
+.detailPageContent {
+    display: flex;
+    flex-direction: column;
+
+    .layout-desktop &,
+    .layout-tv & {
+        .emby-scroller {
+            [dir="ltr"] & {
+                margin-left: 0;
+            }
+
+            [dir="rtl"] & {
+                margin-right: 0;
+            }
+        }
+    }
+
+    [dir="ltr"] & {
+        padding-left: 32.45vw;
+        padding-right: 2%;
+    }
+
+    [dir="rtl"] & {
+        padding-right: 32.45vw;
+        padding-left: 2%;
+    }
+
+    .layout-mobile & {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+.detailSectionContent a {
+    color: inherit;
+}
+
+.personBackdrop {
+    background-size: contain;
+}
+
+.itemBackdropProgressBar {
+    position: absolute !important;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.desktopMiscInfoContainer {
+    position: absolute;
+    bottom: 0.75em;
+}
+
+.parentName {
+    display: block;
+    margin: 0 0 0;
+}
+
+.layout-mobile .parentName {
+    margin: 0.6em 0 0;
+}
+
+.musicParentName {
+    margin: 0.15em 0 0.2em;
+}
+
+.layout-mobile .musicParentName {
+    margin: -0.25em 0 0.25em;
+}
+
+.mainDetailButtons {
+    display: flex;
+    align-items: center;
+    margin: 1em 0;
+}
+
+.itemName {
+    margin: 0.5em 0;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+
+    .layout-mobile & {
+        white-space: normal;
+        overflow: visible;
+    }
+}
+
+.itemName.originalTitle {
+    margin: 0.2em 0 0.2em;
+}
+
+.itemName.parentNameLast {
+    margin: 0 0 0;
+}
+
+.layout-mobile .itemName.parentNameLast {
+    margin: 0.4em 0 0.4em;
+}
+
+.layout-mobile h1.itemName,
+.layout-mobile h1.parentName {
+    font-size: 1.6em;
+}
+
+.itemName.parentNameLast.withOriginalTitle {
+    margin: 0 0 0;
+}
+
+.layout-mobile .itemName.parentNameLast.withOriginalTitle {
+    margin: 0.6em 0 0;
+}
+
+.layout-mobile .itemName.originalTitle {
+    margin: 0.5em 0 0.5em;
+}
+
+.nameContainer {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+.itemMiscInfo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    .layout-mobile & {
+        @media all and (orientation: portrait) and (max-width: 40em) {
+            margin-bottom: 0 !important;
+
+            .mediaInfoItem {
+                margin-top: 0.5em;
+            }
+        }
+    }
+}
+
+.layout-mobile .parentName,
+.layout-mobile .itemName,
+.layout-mobile .itemMiscInfo,
+.layout-mobile .mainDetailButtons {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.layout-mobile .mainDetailButtons {
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+}
+
+.layout-mobile [dir="ltr"] .mainDetailButtons {
+    margin-left: 0;
+
+    padding-left: 37.5%; @media all and (min-width: 43.75em) { padding-left: 25%; } @media all and (min-width: 50em) { padding-left: 20%; } @media all and (min-width: 75em) { padding-left: 16.666666666666668%; } @media all and (min-width: 87.5em) { padding-left: 14.285714285714286%; } @media all and (min-width: 100em) { padding-left: 12.5%; } @media all and (min-width: 120em) { padding-left: 11.11111111111111%; } @media all and (min-width: 131.25em) { padding-left: 10%; }
+
+    @media all and (max-width: 32em) {
+        margin-bottom: 0;
+        padding-left: 0;
+    }
+}
+
+.layout-mobile [dir="rtl"] .mainDetailButtons {
+    margin-right: 0;
+
+    padding-right: 37.5%; @media all and (min-width: 43.75em) { padding-right: 25%; } @media all and (min-width: 50em) { padding-right: 20%; } @media all and (min-width: 75em) { padding-right: 16.666666666666668%; } @media all and (min-width: 87.5em) { padding-right: 14.285714285714286%; } @media all and (min-width: 100em) { padding-right: 12.5%; } @media all and (min-width: 120em) { padding-right: 11.11111111111111%; } @media all and (min-width: 131.25em) { padding-right: 10%; }
+
+    @media all and (max-width: 32em) {
+        margin-bottom: 0;
+        padding-right: 0;
+    }
+}
+
+.subtitle {
+    margin: 0.15em 0 0.2em;
+
+    margin-left: -1em;
+    padding-left: 1em;
+}
+
+.layout-mobile .subtitle {
+    margin: 0.2em 0 0.2em;
+    padding-left: 0;
+}
+
+.detailRibbon {
+    display: flex;
+    align-items: center;
+    align-content: center;
+    z-index: 2;
+
+    .layout-mobile & {
+        display: block;
+        position: relative;
+        padding: 0.5rem 5%;
+    }
+
+    .layout-desktop & {
+        position: relative;
+        margin-top: -7.2em;
+        height: 7.2em;
+    }
+
+    .layout-tv & {
+        display: block;
+    }
+
+    .layout-desktop [dir="rtl"] &,
+    .layout-tv [dir="rtl"] & {
+        padding-right: 32.45vw;
+    }
+
+    .layout-desktop [dir="ltr"] &,
+    .layout-tv [dir="ltr"] & {
+        padding-left: 32.45vw;
+    }
+}
+
+.infoWrapper {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 0 0;
+
+    .layout-mobile & {
+        @media all and (max-width: 32em) {
+            position: relative;
+        }
+    }
+
+    .layout-mobile [dir="ltr"] & {
+        padding-left: 37.5%; @media all and (min-width: 43.75em) { padding-left: 25%; } @media all and (min-width: 50em) { padding-left: 20%; } @media all and (min-width: 75em) { padding-left: 16.666666666666668%; } @media all and (min-width: 87.5em) { padding-left: 14.285714285714286%; } @media all and (min-width: 100em) { padding-left: 12.5%; } @media all and (min-width: 120em) { padding-left: 11.11111111111111%; } @media all and (min-width: 131.25em) { padding-left: 10%; }
+    }
+
+    .layout-mobile [dir="rtl"] & {
+        padding-right: 37.5%; @media all and (min-width: 43.75em) { padding-right: 25%; } @media all and (min-width: 50em) { padding-right: 20%; } @media all and (min-width: 75em) { padding-right: 16.666666666666668%; } @media all and (min-width: 87.5em) { padding-right: 14.285714285714286%; } @media all and (min-width: 100em) { padding-right: 12.5%; } @media all and (min-width: 120em) { padding-right: 11.11111111111111%; } @media all and (min-width: 131.25em) { padding-right: 10%; }
+    }
+}
+
+.infoText {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.detailPagePrimaryContainer {
+    position: relative;
+}
+
+.detailPageSecondaryContainer {
+    padding-top: 1.25em;
+
+    .layout-desktop & {
+        flex-grow: 1;
+    }
+
+    .layout-mobile & {
+        padding-top: 1em;
+    }
+}
+
+.detailImageContainer .card {
+    position: relative;
+    float: left;
+    top: 20%;
+    max-width: 25vw;
+    max-height: 80vh;
+    z-index: 3;
+
+    .cardBox {
+        margin: 0;
+    }
+
+    .layout-mobile & {
+        position: absolute;
+        top: auto;
+        left: 5%;
+        bottom: 1rem;
+        max-width: 30vw;
+        filter: drop-shadow(0 0 0.5rem #000);
+
+        @media all and (max-width: 32em) {
+            left: 0;
+            bottom: 0;
+        }
+
+        &.backdropCard {
+            top: 1.6em;
+        }
+    }
+
+    .layout-desktop & {
+        left: 3.3%;
+
+        top: -12.96em;
+        margin-bottom: -12.96em;
+        width: 25vw;
+
+        max-height: none;
+    }
+
+    .layout-tv & {
+        left: 5%;
+        top: 0;
+        width: 25vw;
+
+        margin-right: -25vw;
+    }
+
+    [dir="rtl"] & {
+        left: unset;
+        float: right;
+
+        .layout-mobile &,
+        .layout-tv & {
+            right: 5%;
+        }
+
+        .layout-desktop & {
+            right: 3.3%;
+        }
+    }
+}
+
+.detailPagePrimaryContent {
+    position: relative;
+    padding-top: 1.25em;
+
+    [dir="ltr"] & {
+        padding-left: 32.45vw;
+        padding-right: 2%;
+    }
+
+    [dir="rtl"] & {
+        padding-right: 32.45vw;
+        padding-left: 2%;
+    }
+
+    .layout-mobile & {
+        padding-left: 5% !important;
+        padding-right: 5% !important;
+    }
+
+    &::after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+}
+
+.itemDetailImage {
+    width: 100% !important;
+    box-shadow: 0 0.1em 0.5em 0 rgba(0, 0, 0, 0.75);
+
+    [dir="rtl"] & {
+        box-shadow: 0 0 0.5em 0.1em rgba(0, 0, 0, 0.75);
+    }
+}
+
+div.itemDetailGalleryLink.defaultCardBackground {
+    text-align: center;
+}
+
+.itemDetailGalleryLink.defaultCardBackground {
+    /* Dirty hack to get it to look somewhat square. Less than ideal. */
+    height: 23vw;
+}
+
+.sectionTitleTextButton > .material-icons {
+    font-size: 1.5em;
+    margin-bottom: 0.35em;
+    margin-top: 0;
+}
+
+.layout-mobile .sectionTitleTextButton > .material-icons {
+    margin-bottom: 0;
+    padding-top: 0.5em;
+}
+
+.itemDetailGalleryLink.defaultCardBackground > .material-icons {
+    font-size: 15vw;
+    margin-top: 50%;
+    transform: translateY(-50%);
+}
+
+@media all and (max-width: 62.5em) {
+    .detailPageWrapperContainer {
+        position: relative;
+    }
+
+    .layout-desktop .itemBackdrop {
+        height: 40vh;
+    }
+
+    .layout-desktop .detailPageWrapperContainer,
+    .layout-tv .detailPageWrapperContainer {
+        margin-top: 0.1em;
+    }
+
+    .layout-desktop .detailImageContainer .card,
+    .layout-tv .detailImageContainer .card {
+        top: 10%;
+    }
+
+    .btnPlaySimple {
+        display: none !important;
+    }
+}
+
+@media all and (max-width: 75em) {
+    .lnkSibling {
+        display: none !important;
+    }
+}
+
+.emby-button.detailFloatingButton {
+    font-size: 1.4em;
+    margin-right: 0.5em !important;
+    color: rgba(255, 255, 255, 0.76);
+}
+
+.emby-button.detailFloatingButton .material-icons {
+    font-size: 3.5em;
+}
+
+@media all and (max-width: 62.5em) {
+    .parentName {
+        margin-bottom: 0;
+    }
+
+    .itemDetailPage {
+        padding-top: 0 !important;
+    }
+}
+
+@media all and (min-width: 31.25em) {
+    .mobileDetails {
+        display: none;
+    }
+}
+
+@media all and (max-width: 31.25em) {
+    .desktopDetails {
+        display: none !important;
+    }
+}
+
+.empty {
+    margin: 0;
+}
+
+.detailCollapsibleSection:not(.hide) + .detailCollapsibleSection {
+    margin-top: -2em;
+}
+
+.detailPageCollabsible {
+    margin-top: 0;
+}
+
+.recordingFields button {
+    flex-shrink: 0;
+
+    [dir="ltr"] & {
+        margin-left: 0;
+        margin-right: 0.5em;
+    }
+
+    [dir="rtl"] & {
+        margin-right: 0;
+        margin-left: 0.5em;
+    }
+}
+
+.mainDetailButtons.hide + .recordingFields {
+    margin-top: 1.5em !important;
+}
+
+.detailButton {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 !important;
+    padding: 0.7em 0.7em !important;
+}
+
+@media all and (min-width: 29em) {
+    .detailButton {
+        padding-left: 0.75em !important;
+        padding-right: 0.75em !important;
+    }
+}
+
+@media all and (min-width: 32em) {
+    .detailButton {
+        padding-left: 0.8em !important;
+        padding-right: 0.8em !important;
+    }
+}
+
+@media all and (min-width: 35em) {
+    .detailButton {
+        padding-left: 0.85em !important;
+        padding-right: 0.85em !important;
+    }
+}
+
+.detailButton-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.detailButton-icon {
+    font-size: 1.6em !important;
+    width: 1em;
+    height: 1em;
+}
+
+.detailImageProgressContainer {
+    bottom: 0;
+    margin-top: -0.4vw;
+    width: 100%;
+}
+
+.detailButton-text {
+    margin-top: 0.7em;
+    font-size: 80%;
+    font-weight: 400;
+}
+
+@media all and (max-width: 62.5em) {
+    .detailButtonHideonMobile {
+        display: none !important;
+    }
+}
+
+@media all and (min-width: 100em) {
+    .personBackdrop {
+        display: none !important;
+    }
+
+    .mainDetailButtons {
+        font-size: 108%;
+        margin: 1.25em 0;
+    }
+
+    .layout-tv .mainDetailButtons {
+        font-size: 108%;
+        margin: 1em 0 1.25em;
+    }
+}
+
+@media all and (max-width: 50em) {
+    .editorMenuLink {
+        display: none;
+    }
+}
+
+@media all and (max-width: 31.25em) {
+    .mobileDetails .itemMiscInfo {
+        text-align: center;
+        justify-content: center;
+    }
+
+    .itemMiscInfo .endsAt {
+        display: none;
+    }
+}
+
+.detailVerticalSection .emby-scrollbuttons {
+    padding-top: 0.4em;
+}
+
+.layout-tv .detailVerticalSection {
+    margin-bottom: 3.4em !important;
+}
+
+.detailPageWrapperContainer {
+    border-spacing: 0;
+    border-collapse: collapse;
+
+    .layout-desktop & {
+        display: flex;
+        flex-direction: column;
+        min-height: 60vh;
+    }
+}
+
+.mediaInfoContent .btnCopy .material-icons {
+    font-size: inherit;
+}
+
+.mediaInfoStream {
+    margin: 0 3em 0 0;
+    display: inline-block;
+    vertical-align: top;
+}
+
+.mediaInfoStreamType {
+    display: block;
+    margin: 0.622em 0; /* copy button height compensation */
+}
+
+.layout-tv .mediaInfoStreamType {
+    margin: 1em 0;
+}
+
+.mediaInfoAttribute,
+.mediaInfoLabel {
+    display: inline-block;
+}
+
+.mediaInfoLabel {
+    font-weight: 600;
+
+    [dir="ltr"] & {
+        margin-right: 1em;
+    }
+
+    [dir="rtl"] & {
+        margin-left: 1em;
+    }
+}
+
+.recordingProgressBar::-moz-progress-bar {
+    background-color: #c33;
+}
+
+.recordingProgressBar::-webkit-progress-value {
+    background-color: #c33;
+}
+
+.recordingProgressBar[aria-valuenow]::before {
+    background-color: #c33;
+}
+
+.timelineHeader {
+    margin-bottom: 0.25em;
+    line-height: 1.25em;
+    line-height: initial;
+}
+
+.itemsContainer {
+    margin: 0 auto;
+}
+
+@media all and (max-height: 31.25em) {
+    .itemBackdrop {
+        height: 52vh;
+    }
+}
+
+.listViewUserDataButtons {
+    display: flex;
+    align-items: center;
+}
+
+.bulletSeparator {
+    margin: 0 0.35em;
+}
+
+.mediaInfoIcons {
+    display: flex;
+    align-items: center;
+    margin: 1em 0;
+    flex-wrap: wrap;
+}
+
+.verticalSection-extrabottompadding {
+    margin-bottom: 2.7em;
+}
+
+.layout-mobile .verticalSection-extrabottompadding {
+    margin-bottom: 1em;
+}
+
+.sectionTitleButton,
+.sectionTitleIconButton {
+    margin-right: 0 !important;
+    display: inline-flex;
+    vertical-align: middle;
+}
+
+.sectionTitleContainer {
+    margin: 1.25em 0;
+}
+
+.sectionTitleContainer > .sectionTitle {
+    margin: 0;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* these next two rules are for the scroller element headers */
+.sectionTitleContainer-cards {
+    margin: 0;
+    padding-top: 1.25em;
+}
+
+div:not(.sectionTitleContainer-cards) > .sectionTitle-cards {
+    margin: 0;
+    padding-top: 0.5em;
+    padding-bottom: 0.2em;
+}
+
+.layout-mobile :not(.sectionTitleContainer-cards) > .sectionTitle-cards {
+    margin: 0;
+    padding-top: 0.5em;
+}
+
+.sectionTitleButton {
+    flex-shrink: 0;
+
+    [dir="ltr"] & {
+        margin-left: 1.5em !important;
+    }
+
+    [dir="rtl"] & {
+        margin-right: 1.5em !important;
+    }
+}
+
+.sectionTitleButton + .sectionTitleButton {
+    [dir="ltr"] & {
+        margin-left: 0.5em !important;
+    }
+
+    [dir="rtl"] & {
+        margin-right: 0.5em !important;
+    }
+}
+
+.sectionTitleIconButton {
+    flex-shrink: 0;
+    font-size: 84% !important;
+    padding: 0.5em !important;
+
+    [dir="ltr"] & {
+        margin-left: 1.5em !important;
+    }
+
+    [dir="rtl"] & {
+        margin-right: 1.5em !important;
+    }
+}
+
+.horizontalItemsContainer {
+    display: flex;
+}
+
+.sectionTitleTextButton {
+    margin: 0 !important;
+    display: inline-flex !important;
+    color: inherit !important;
+}
+
+.sectionTitleTextButton:not(.padded-left) {
+    padding: 0 !important;
+}
+
+.sectionTitleTextButton.padded-left {
+    padding-bottom: 0 !important;
+    padding-right: 0 !important;
+    padding-top: 0 !important;
+}
+
+.sectionTitleTextButton > .sectionTitle {
+    margin-bottom: 0.35em;
+    margin-top: 0;
+}
+
+.padded-left {
+    [dir="ltr"] & {
+        padding-left: max(env(safe-area-inset-left), 3.3%);
+    }
+
+    [dir="rtl"] & {
+        padding-right: max(env(safe-area-inset-right), 3.3%);
+    }
+}
+
+.padded-right {
+    [dir="ltr"] & {
+        padding-right: max(env(safe-area-inset-right), 3.3%);
+    }
+
+    [dir="rtl"] & {
+        padding-left: max(env(safe-area-inset-left), 3.3%);
+    }
+}
+
+.padded-top {
+    padding-top: 1em;
+}
+
+.padded-bottom {
+    padding-bottom: 1em;
+}
+
+.layout-tv .padded-top-focusscale {
+    padding-top: 1.5em;
+    margin-top: -1.5em;
+}
+
+.layout-tv .padded-bottom-focusscale {
+    padding-bottom: 1.5em;
+    margin-bottom: -1.5em;
+}
+
+@media all and (min-height: 31.25em) {
+    [dir="ltr"] .padded-right-withalphapicker {
+        padding-right: max(env(safe-area-inset-right), 7.5%);
+    }
+
+    [dir="rtl"] .padded-right-withalphapicker {
+        padding-left: max(env(safe-area-inset-left), 7.5%);
+    }
+}
+
+.searchfields-icon {
+    color: #aaa;
+}
+
+.button-accent-flat {
+    color: #00a4dc !important;
+}
+
+.clearLink {
+    text-decoration: none;
+    font-weight: inherit !important;
+    vertical-align: middle;
+    color: inherit !important;
+}
+
+.itemsViewSettingsContainer {
+    justify-content: center;
+}
+
+@media all and (min-width: 40em) {
+    .listIconButton-autohide {
+        display: none !important;
+    }
+}
+
+@media all and (max-width: 40em) {
+    .listTextButton-autohide {
+        display: none !important;
+    }
+}
+
+.itemsViewSettingsContainer > .button-flat {
+    margin: 0;
+}
+
+.layout-mobile #myPreferencesMenuPage {
+    padding-top: 3.75em;
+}
+
+.itemDetailsGroup {
+    margin-top: 1.5em;
+}
+
+.trackSelections {
+    max-width: 44em;
+}
+
+.detailsGroupItem,
+.trackSelections .selectContainer {
+    display: flex;
+    max-width: 44em;
+    margin: 0 0 0.5em !important;
+}
+
+.trackSelections .selectContainer {
+    margin: 0 0 0.3em !important;
+}
+
+.detailsGroupItem .label,
+.trackSelections .selectContainer .selectLabel {
+    cursor: default;
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: 6.25em;
+    margin: 0 0.6em 0 0;
+}
+
+.trackSelections .selectContainer .selectLabel {
+    margin: 0 0.2em 0 0;
+    line-height: 1.75;
+}
+
+.layout-mobile .detailsGroupItem .label,
+.layout-mobile .trackSelections .selectContainer .selectLabel {
+    flex-basis: 4.5em;
+}
+
+.trackSelections .selectContainer .detailTrackSelect {
+    font-size: inherit;
+    padding: 0;
+    overflow: hidden;
+}
+
+.trackSelections .selectContainer .selectArrowContainer .selectArrow {
+    margin-top: 0;
+    font-size: 1.4em;
+}
+
+.overview-controls {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.detail-clamp-text {
+    overflow: hidden;
+
+    /* NOTE: line clamping is non-standard and requires vendor-prefixed rules to function */
+    display: -webkit-box; /* stylelint-disable-line value-no-vendor-prefix */
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 12;
+}
+
+@media all and (min-width: 40em) {
+    .detail-clamp-text {
+        -webkit-line-clamp: 6;
+    }
+}
+
+.currentTimeText {
+    padding-left: 0.8em;
+    padding-right: 0.8em;
+}
+
+.lyricsLineContainer {
+    margin: 0;
+    width: fit-content;
+}
+
+/* styles/videoosd */
+
+
+.chapterThumbTextContainer,
+.videoOsdBottom {
+    user-select: none;
+}
+
+.videoOsdBottom {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    position: fixed;
+    background: linear-gradient(0deg, rgba(16, 16, 16, 0.75) 0%, rgba(16, 16, 16, 0) 100%);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-top: 7.5em;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    will-change: opacity;
+    transition: opacity 0.3s ease-out;
+    color: #fff;
+    user-select: none;
+    -webkit-touch-callout: none;
+    pointer-events: none;
+
+    padding-bottom: max(env(safe-area-inset-bottom), 1.75em);
+}
+
+.skinHeader-withBackground.osdHeader {
+    transition: opacity 0.3s ease-out;
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(16, 16, 16, 0.75) 0%, rgba(16, 16, 16, 0) 100%);
+    backdrop-filter: none;
+    color: #eee;
+    height: 7.5em;
+    pointer-events: none;
+}
+
+.osdHeader-hidden {
+    opacity: 0;
+}
+
+.osdHeader .headerTop {
+    pointer-events: all;
+    max-height: 3.5em;
+}
+
+.osdHeader .headerButton:not(.headerBackButton):not(.headerCastButton):not(.headerSyncButton) {
+    display: none;
+}
+
+.chapterThumbContainer {
+    box-shadow: 0 0 1.9vh #000;
+    flex-grow: 1;
+    position: relative;
+}
+
+.chapterThumb {
+    background-position: center center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    border: 0;
+    height: 20vh;
+    min-width: 20vh;
+}
+
+@media all and (orientation: portrait) {
+    .chapterThumb {
+        height: 30vw;
+        min-width: 30vw;
+    }
+}
+
+@media all and (max-height: 50em) and (orientation: landscape) {
+    .chapterThumb {
+        height: 30vh;
+        min-width: 30vh;
+    }
+}
+
+.chapterThumbTextContainer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: none;
+    padding: 0.25em 0.5em;
+    user-select: none;
+}
+
+.chapterThumbText {
+    padding: 0.25em 0;
+    margin: 0;
+    opacity: 1;
+    color: #fff;
+    text-shadow: 0 0 25px #000, 0 0 6px #000;
+}
+
+.chapterThumbText-dim {
+    opacity: 0.9;
+}
+
+.videoOsdBottom-hidden {
+    opacity: 0;
+}
+
+.osdControls {
+    pointer-events: all;
+    flex-grow: 1;
+    padding: 0 0.8em;
+}
+
+.videoOsdBottom .buttons {
+    padding: 0.25em 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    [dir="rtl"] & {
+        flex-direction: row-reverse;
+    }
+}
+
+.osdVolumeSliderContainer {
+    width: 9em;
+    flex-grow: 1;
+}
+
+.osdMediaInfo,
+.volumeButtons {
+    display: flex;
+    align-items: center;
+}
+
+.volumeButtons {
+    margin: 0 1em 0 0.29em;
+    display: flex;
+    align-items: center;
+}
+
+.osdTimeText {
+    margin-left: 1em;
+    margin-right: auto;
+    user-select: none;
+}
+
+.osdTitle,
+.osdTitleSmall {
+    margin: 0 1em 0 0;
+}
+
+.osdMediaInfo {
+    display: flex;
+    align-items: center;
+}
+
+.osdSecondaryMediaInfo {
+    padding-left: 0.6em !important;
+}
+
+.osdTextContainer {
+    display: flex;
+    align-items: center;
+    user-select: none;
+    margin-bottom: 0.7em;
+    padding-left: 0.5em;
+}
+
+.osdMainTextContainer {
+    align-items: baseline;
+}
+
+.osdMediaStatus {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+}
+
+.osdMediaStatus span:first-child {
+    margin-right: 0.125rem;
+}
+
+.osdMediaStatus .animate {
+    animation: spin-clockwise 4s linear infinite;
+}
+
+@media all and (max-width: 30em) {
+    .btnUserRating,
+    .osdMediaInfo,
+    .osdPoster {
+        display: none !important;
+    }
+}
+
+@media all and (max-width: 33.75em) {
+    .videoOsdBottom .paper-icon-button-light {
+        margin: 0;
+    }
+}
+
+@media all and (max-width: 43em) {
+    .videoOsdBottom .volumeButtons,
+    .osdMediaStatus span {
+        display: none !important;
+    }
+}
+
+@media all and (max-width: 50em) {
+    .videoOsdBottom .btnFastForward,
+    .videoOsdBottom .btnRewind {
+        display: none !important;
+    }
+}
+
+@media all and (max-width: 75em) {
+    .videoOsdBottom .endsAtText {
+        display: none !important;
+    }
+}
+
+.syncPlayContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    pointer-events: none;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+}
+
+.primary-icon {
+    position: absolute;
+    font-size: 64px;
+    align-self: center;
+}
+
+.primary-icon.spin {
+    font-size: 76px !important;
+    animation: spin-counterclockwise 2s linear infinite;
+}
+
+.secondary-icon {
+    position: absolute;
+    font-size: 24px;
+}
+
+.secondary-icon.centered {
+    font-size: 28px !important;
+    align-self: center;
+}
+
+.secondary-icon.shifted {
+    right: 0;
+    bottom: 0;
+    font-size: 52px;
+}
+
+.syncPlayIconCircle {
+    position: relative;
+    visibility: hidden;
+    display: flex;
+    justify-content: center;
+
+    border-radius: 50%;
+    margin: 60px;
+    height: 96px;
+    width: 96px;
+
+    color: rgba(0, 164, 220, 0);
+    background: rgba(0, 164, 220, 0);
+    box-shadow: 0 0 0 0 rgba(0, 164, 220, 0);
+    transform: scale(1);
+}
+
+.syncPlayIconCircle.oneShotPulse {
+    animation: pulse 1.5s 1;
+}
+
+.syncPlayIconCircle.infinitePulse {
+    animation: infinite-pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        color: rgba(0, 164, 220, 0.7);
+        background: rgba(0, 164, 220, 0.3);
+        box-shadow: 0 0 0 0 rgba(0, 164, 220, 0.3);
+    }
+
+    70% {
+        transform: scale(1);
+        color: rgba(0, 164, 220, 0);
+        background: rgba(0, 164, 220, 0);
+        box-shadow: 0 0 0 60px rgba(0, 164, 220, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        color: rgba(0, 164, 220, 0);
+        background: rgba(0, 164, 220, 0);
+        box-shadow: 0 0 0 0 rgba(0, 164, 220, 0);
+    }
+}
+
+@keyframes infinite-pulse {
+    0% {
+        transform: scale(0.95);
+        color: rgba(0, 164, 220, 0.7);
+        background: rgba(0, 164, 220, 0.3);
+        box-shadow: 0 0 0 0 rgba(0, 164, 220, 0.3);
+    }
+
+    70% {
+        transform: scale(1);
+        color: rgba(0, 164, 220, 0.6);
+        background: rgba(0, 164, 220, 0);
+        box-shadow: 0 0 0 60px rgba(0, 164, 220, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        color: rgba(0, 164, 220, 0.7);
+        background: rgba(0, 164, 220, 0.3);
+        box-shadow: 0 0 0 0 rgba(0, 164, 220, 0);
+    }
+}
+
+@keyframes spin-counterclockwise {
+    100% {
+        transform: rotate(-360deg);
+    }
+}
+
+@keyframes spin-clockwise {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* components/cardbuilder/card */
+button {
+    -webkit-border-fit: border !important;
+}
+
+button::-moz-focus-inner {
+    padding: 0;
+    border: 0;
+}
+
+.card {
+    border: 0;
+    font-size: inherit !important;
+    font-family: inherit !important;
+    text-transform: none;
+    background: none !important;
+    background-color: transparent !important;
+    margin: 0;
+    padding: 0;
+    display: block;
+    color: inherit !important;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    outline: none !important;
+    cursor: pointer;
+    contain: layout style;
+    flex-shrink: 0;
+    font-weight: inherit !important;
+}
+
+.card:not(.show-animation) {
+    contain: layout style paint;
+}
+
+.itemsContainer {
+    display: flex;
+}
+
+.vertical-list {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+}
+
+.vertical-wrap {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.vertical-wrap.centered {
+    justify-content: center;
+}
+
+.cardScalable {
+    position: relative;
+    contain: layout style;
+}
+
+.cardPadder-backdrop,
+.cardPadder-mixedBackdrop,
+.cardPadder-smallBackdrop,
+.cardPadder-overflowBackdrop,
+.cardPadder-overflowSmallBackdrop {
+    padding-bottom: 56.25%;
+    contain: strict;
+}
+
+.cardPadder-square,
+.cardPadder-mixedSquare,
+.cardPadder-overflowSquare,
+.overflowSquareCard-textCardPadder {
+    padding-bottom: 100%;
+    contain: strict;
+}
+
+.cardPadder-portrait,
+.cardPadder-mixedPortrait,
+.cardPadder-overflowPortrait,
+.overflowPortraitCard-textCardPadder {
+    padding-bottom: 150%;
+    contain: strict;
+}
+
+.cardPadder-banner {
+    padding-bottom: 18.5%;
+    contain: strict;
+}
+
+.cardBox {
+    padding: 0 !important;
+    margin: 0.6em;
+    transition: none;
+    border: 0 solid transparent;
+
+    /* These both are needed in case cardBox is a button */
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    outline: none !important;
+    contain: layout;
+    contain: style;
+}
+
+.card.show-animation .cardBox {
+    will-change: transform;
+    transition: transform 200ms ease-out;
+}
+
+.card.show-focus:not(.show-animation) .cardBox {
+    margin: 0.4em;
+}
+
+.card.show-focus:not(.show-animation) .cardBox.visualCardBox,
+.card.show-focus:not(.show-animation) .cardBox:not(.visualCardBox) .cardScalable {
+    border: 0.5em solid transparent;
+    border-radius: 0.7em; /* card border + card border-radius */
+}
+
+.card.show-animation:focus > .cardBox {
+    transform: scale(1.07, 1.07);
+}
+
+.cardBox-bottompadded {
+    margin-bottom: 1.8em !important;
+}
+
+@media (max-width: 50em) {
+    .cardBox-bottompadded {
+        margin-bottom: 1.2em !important;
+    }
+}
+
+.card:focus {
+    position: relative !important;
+    z-index: 10 !important;
+    font-weight: inherit !important;
+}
+
+.btnCardOptions {
+    position: absolute;
+    bottom: 0.25em;
+    right: 0;
+    margin: 0 !important;
+    z-index: 1;
+}
+
+.mediaSourceIndicator {
+    display: flex;
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    top: 0.3em;
+    left: 0.3em;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 88%;
+    font-weight: 500;
+    width: 2em;
+    height: 2em;
+    border-radius: 50%;
+    color: #fff;
+    background: rgb(51, 136, 204);
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+.cardImageContainer {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    border-radius: 0.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-clip: content-box !important;
+    color: inherit;
+    text-decoration: none;
+}
+
+.cardContent.cardImageContainer {
+    display: flex;
+}
+
+.cardScalable .cardImageContainer {
+    height: 100%;
+    width: 100%;
+    contain: strict;
+}
+
+.chapterCardImageContainer {
+    background-color: #000;
+    border-radius: 0;
+}
+
+.textCardImageContainer {
+    background-color: #333;
+}
+
+.cardContent {
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0.2em;
+
+    /* Needed in case this is a button */
+    display: block;
+    margin: 0 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    cursor: pointer;
+    color: inherit;
+    width: 100%;
+    font-family: inherit;
+    font-size: inherit;
+
+    /* Needed in safari */
+    height: 100%;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    outline: none !important;
+    contain: strict;
+}
+
+.defaultCardBackground {
+    display: flex;
+}
+
+.cardContent:not(.defaultCardBackground) {
+    background-color: transparent;
+}
+
+.cardPadder {
+    position: relative;
+}
+
+.cardBox:not(.visualCardBox) .cardPadder {
+    border-radius: 0.2em;
+    background-color: #242424;
+}
+
+.blurhash-canvas {
+    border-radius: 0.2em;
+}
+
+.cardContent-shadow,
+.cardBox:not(.visualCardBox) .cardPadder {
+    box-shadow: 0 0.0725em 0.29em 0 rgba(0, 0, 0, 0.37);
+}
+
+.cardImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+}
+
+.coveredImage {
+    background-size: cover;
+    background-position: center center;
+}
+
+.coveredImage.coveredImage-contain {
+    background-size: contain;
+}
+
+.cardFooter {
+    padding: 0.3em 0.3em 0.5em 0.3em;
+    position: relative;
+}
+
+.visualCardBox {
+    box-shadow: 0 0.0725em 0.29em 0 rgba(0, 0, 0, 0.37);
+    border-radius: 0.2em;
+}
+
+.innerCardFooter {
+    background: rgba(0, 0, 0, 0.7);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    text-align: left;
+    z-index: 1;
+    overflow: hidden;
+    max-width: 100%;
+    color: #fff;
+}
+
+.innerCardFooterClear {
+    background-color: transparent;
+}
+
+.fullInnerCardFooter {
+    right: 0;
+}
+
+.cardText {
+    padding: 0.06em 0.5em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    [dir="ltr"] & {
+        text-align: left;
+    }
+
+    [dir="rtl"] & {
+        text-align: right;
+    }
+}
+
+.dialog .cardText {
+    text-overflow: initial;
+}
+
+.cardText-secondary {
+    font-size: 86%;
+}
+
+.cardText-first {
+    padding-top: 0.24em;
+}
+
+.textActionButton {
+    border: 0 !important;
+    background: transparent;
+    padding: 0 !important;
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    outline: none !important;
+    color: inherit;
+    vertical-align: middle;
+    font-family: inherit;
+    font-size: inherit;
+    text-decoration: none;
+}
+
+.textActionButton:hover {
+    text-decoration: underline;
+}
+
+.cardText > .textActionButton {
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+}
+
+.innerCardFooter > .cardText {
+    padding: 0.3em 0.5em;
+}
+
+.cardFooter-withlogo {
+    padding-left: 4em;
+    position: relative;
+}
+
+.cardFooterLogo {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 4.5em;
+    background-size: 70% auto;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.cardTextCentered,
+.cardTextCentered > .textActionButton {
+    text-align: center !important;
+}
+
+.cardText-rightmargin {
+    margin-right: 2em;
+}
+
+.cardImageContainer > .cardDefaultText {
+    white-space: normal;
+    text-align: center;
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.cardImageIcon {
+    font-size: 5em;
+    color: inherit;
+}
+
+.cardPadder .cardImageIcon {
+    color: #111;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.cardImageContainer .cardImageIcon {
+    margin: auto; /* 'justify-content: center' doesn't work in Safari 10 */
+}
+
+.cardIndicators {
+    top: 0.225em;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    contain: layout style;
+    z-index: 1;
+
+    [dir="ltr"] & {
+        right: 0.225em;
+    }
+
+    [dir="rtl"] & {
+        left: 0.225em;
+    }
+}
+
+.cardProgramAttributeIndicators {
+    top: 0;
+    position: absolute;
+    display: flex;
+    text-transform: uppercase;
+    font-size: 92%;
+
+    [dir="ltr"] & {
+        left: 0;
+    }
+
+    [dir="rtl"] & {
+        right: 0;
+    }
+}
+
+.programAttributeIndicator {
+    padding: 0.18em 0.5em;
+    color: #fff;
+    font-weight: 500;
+}
+
+.cardOverlayButton {
+    color: rgba(255, 255, 255, 0.76);
+    margin: 0;
+    z-index: 1;
+    padding: 0.75em;
+    font-size: 88%;
+}
+
+.cardOverlayButton-br {
+    position: absolute;
+    bottom: 0;
+
+    [dir="ltr"] & {
+        right: 0;
+    }
+
+    [dir="rtl"] & {
+        left: 0;
+    }
+}
+
+.cardOverlayButtonIcon {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    border-radius: 100em;
+    width: 1.5em !important;
+    height: 1.5em !important;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    font-size: 1.66956521739130434em !important;
+}
+
+.cardOverlayButtonIcon.material-icons {
+    /* material-icons override display, so we need to
+       make a better matching selector to set it to flex */
+    display: flex;
+}
+
+.cardOverlayButton-centered {
+    bottom: initial;
+    right: initial;
+    position: static;
+    position: absolute;
+    display: flex;
+    font-size: 112%;
+    margin: -1.3em 0 0 -1.3em;
+    width: 2.6em;
+    height: 2.6em;
+    top: 50%;
+    left: 50%;
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    border: 0.06em solid rgba(255, 255, 255, 0.6);
+    padding: 0.38em !important;
+    color: rgba(255, 255, 255, 0.76);
+    transition: transform 200ms ease-out;
+}
+
+.bannerCard {
+    width: 100%;
+}
+
+.backdropCard {
+    width: 100%;
+}
+
+.smallBackdropCard {
+    width: 50%;
+}
+
+.squareCard {
+    width: 50%;
+}
+
+.portraitCard {
+    width: 33.333333333333333333333333333333%;
+}
+
+.mixedPortraitCard {
+    width: 12em;
+}
+
+.mixedSquareCard {
+    width: 18em;
+}
+
+.mixedBackdropCard {
+    width: 32em;
+}
+
+@media (min-width: 25em) {
+    .backdropCard {
+        width: 50%;
+    }
+}
+
+@media (min-width: 31.25em) {
+    .smallBackdropCard {
+        width: 33.333333333333333333333333333333%;
+    }
+
+    .squareCard,
+    .portraitCard {
+        width: 33.333333333333333333333333333333%;
+    }
+}
+
+@media (min-width: 43.75em) {
+    .squareCard,
+    .portraitCard {
+        width: 25%;
+    }
+}
+
+@media (min-width: 48.125em) {
+    .backdropCard {
+        width: 33.333333333333333333333333333333%;
+    }
+}
+
+@media (min-width: 50em) {
+    .bannerCard {
+        width: 50%;
+    }
+
+    .squareCard,
+    .portraitCard {
+        width: 20%;
+    }
+
+    .smallBackdropCard {
+        width: 25%;
+    }
+}
+
+@media (min-width: 62.5em) {
+    .smallBackdropCard {
+        width: 20%;
+    }
+}
+
+@media (min-width: 75em) {
+    .backdropCard {
+        width: 25%;
+    }
+
+    .squareCard,
+    .portraitCard {
+        width: 16.666666666666666666666666666667%;
+    }
+
+    .bannerCard {
+        width: 33.333333333333333333333333333333%;
+    }
+
+    .smallBackdropCard {
+        width: 16.666666666666666666666666666667%;
+    }
+}
+
+@media (min-width: 87.5em) {
+    .squareCard,
+    .portraitCard {
+        width: 14.285714285714285714285714285714%;
+    }
+
+    .smallBackdropCard {
+        width: 14.285714285714285714285714285714%;
+    }
+}
+
+@media (min-width: 100em) {
+    .smallBackdropCard {
+        width: 12.5%;
+    }
+
+    .backdropCard {
+        width: 20%;
+    }
+
+    .squareCard,
+    .portraitCard {
+        width: 12.5%;
+    }
+}
+
+@media (min-width: 120em) {
+    .squareCard,
+    .portraitCard {
+        width: 11.111111111111111111111111111111%;
+    }
+}
+
+@media (min-width: 131.25em) {
+    .bannerCard {
+        width: 25%;
+    }
+
+    .squareCard,
+    .portraitCard {
+        width: 10%;
+    }
+}
+
+@media (min-width: 156.25em) {
+    .backdropCard {
+        width: 16.666666666666666666666666666667%;
+    }
+}
+
+.itemsContainer-tv > .backdropCard {
+    width: 25%;
+}
+
+.itemsContainer-tv > .squareCard {
+    width: 16.666666666666666666666666666667%;
+}
+
+.itemsContainer-tv > .portraitCard {
+    width: 16.666666666666666666666666666667%;
+}
+
+.overflowBackdropCard {
+    width: 72vw;
+}
+
+.overflowSmallBackdropCard {
+    width: 72vw;
+}
+
+.overflowSquareCard,
+.overflowPortraitCard {
+    width: 40vw;
+}
+
+@media (min-width: 25em) {
+    .overflowPortraitCard {
+        width: 31.2vw;
+    }
+}
+
+@media (min-width: 35em) {
+    .overflowSquareCard {
+        width: 31.2vw;
+    }
+
+    .overflowBackdropCard {
+        width: 45.5vw;
+    }
+
+    .overflowSmallBackdropCard {
+        width: 30vw;
+    }
+}
+
+@media (min-width: 43.75em) {
+    .overflowSquareCard,
+    .overflowPortraitCard {
+        width: 23.1vw;
+    }
+}
+
+@media (min-width: 48.125em) {
+    .overflowBackdropCard,
+    .overflowSmallBackdropCard {
+        width: 30vw;
+    }
+}
+
+@media (orientation: landscape) {
+    .overflowBackdropCard,
+    .overflowSmallBackdropCard {
+        width: 30vw;
+    }
+
+    .overflowSquareCard,
+    .overflowPortraitCard {
+        width: 23.1vw;
+    }
+}
+
+@media (orientation: landscape) and (min-width: 48.125em) {
+    .overflowBackdropCard,
+    .overflowSmallBackdropCard {
+        width: 23.1vw;
+    }
+}
+
+@media (orientation: landscape) and (min-width: 50em) {
+    .overflowSmallBackdropCard {
+        width: 15.5vw;
+    }
+}
+
+@media (min-width: 50em) {
+    .overflowSquareCard,
+    .overflowPortraitCard {
+        width: 18.5vw;
+    }
+}
+
+@media (min-width: 75em) {
+    .overflowBackdropCard,
+    .overflowSmallBackdropCard {
+        width: 23.1vw;
+    }
+
+    .overflowSquareCard,
+    .overflowPortraitCard {
+        width: 15.5vw;
+    }
+}
+
+@media (min-width: 87.5em) {
+    .overflowSquareCard,
+    .overflowPortraitCard {
+        width: 13.3vw;
+    }
+}
+
+@media (min-width: 100em) {
+    .overflowBackdropCard,
+    .overflowSmallBackdropCard {
+        width: 18.7vw;
+    }
+
+    .overflowSquareCard,
+    .overflowPortraitCard {
+        width: 11.6vw;
+    }
+}
+
+@media (min-width: 120em) {
+    .overflowSquareCard,
+    .overflowPortraitCard {
+        width: 10.41vw;
+    }
+}
+
+@media (min-width: 131.25em) {
+    .overflowSquareCard,
+    .overflowPortraitCard {
+        width: 9.3vw;
+    }
+}
+
+@media (min-width: 156.25em) {
+    .overflowBackdropCard,
+    .overflowSmallBackdropCard {
+        width: 15.6vw;
+    }
+}
+
+.itemsContainer-tv > .overflowBackdropCard {
+    width: 23.5vw;
+}
+
+.overflowBackdropCard-textCard {
+    width: 15.5vw !important;
+}
+
+.overflowBackdropCard-textCardPadder {
+    padding-bottom: 87.75%;
+}
+
+.itemsContainer-tv > .overflowSquareCard,
+.itemsContainer-tv > .overflowPortraitCard {
+    width: 15.6vw;
+}
+
+.itemsContainer-tv > .overflowSmallBackdropCard {
+    width: 18.8vw;
+}
+
+.cardOverlayContainer {
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.2s;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    user-select: none;
+    border-radius: 0.2em;
+
+    /** Disable pointer events for the overlay container, but allow them for its children */
+    pointer-events: none;
+
+    * {
+        pointer-events: auto;
+    }
+}
+
+.visualCardBox .blurhash-canvas,
+.visualCardBox .cardContent,
+.visualCardBox .cardOverlayContainer {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.cardOverlayButton-hover {
+    opacity: 0;
+    transition: 0.2s;
+    background: transparent;
+    padding: 0.25em;
+}
+
+.cardOverlayButtonIcon-hover {
+    background: transparent !important;
+}
+
+.card-hoverable:focus-within,
+.card-hoverable:hover {
+    .cardOverlayContainer,
+    .cardOverlayButton-hover {
+        opacity: 1;
+    }
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary {
+    background-color: rgba(0, 0, 0, 0.7);
+    font-size: 130%;
+    padding: 0;
+    width: 3em;
+    height: 3em;
+    margin-top: -1.5em;
+    margin-left: -1.5em;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+}
+
+.cardOverlayContainer > .cardOverlayFab-primary:hover {
+    transform: scale(1.4, 1.4);
+    transition: 0.2s;
+}
+
+/* components/indicators/indicators */
+.itemProgressBar {
+    background: #333;
+    background: rgba(51, 51, 51, 0.8);
+    position: relative;
+    height: 0.28em;
+}
+
+.itemLinearProgress {
+    width: 100%;
+    position: absolute !important;
+    left: 0;
+    bottom: 0;
+    border-radius: 100px;
+}
+
+.itemProgressBarForeground {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+
+    [dir="ltr"] & {
+        left: 0;
+    }
+
+    [dir="rtl"] & {
+        right: 0;
+    }
+}
+
+.indicator {
+    border-radius: 100em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    width: 2em;
+    height: 2em;
+}
+
+.timerIndicator {
+    color: #cb272a;
+}
+
+.timerIndicator-inactive {
+    color: #888;
+}
+
+.indicator + .indicator {
+    [dir="ltr"] & {
+        margin-left: 0.25em;
+    }
+
+    [dir="rtl"] & {
+        margin-right: 0.25em;
+    }
+}
+
+.indicatorIcon {
+    width: auto;
+    height: auto;
+    font-size: 1.6em;
+}
+
+.countIndicator {
+    border-radius: 100em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    color: #fff;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+    font-size: 88%;
+}
+
+.playedIndicator {
+    border-radius: 100em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+    font-size: 80%;
+}
+
+.videoIndicator {
+    background: #444;
+    border-radius: 100em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12), 0 3px 1px -2px rgba(0, 0, 0, 0.2);
+    font-size: 88%;
+}
+
+.syncIndicator {
+    border-radius: 100em;
+}
+
+.emptySyncIndicator {
+    background: #ccc;
+    color: #333;
+}
+
+.missingIndicator,
+.unairedIndicator {
+    background: #c33;
+    padding: 0.25em 0.5em;
+    border-radius: 100em;
+    color: #fff;
+    font-size: 84%;
+    font-weight: 500;
+    margin: 0 0.25em;
+}
+
+/* components/backdrop/backdrop */
+.backdropContainer {
+    contain: layout style size;
+}
+
+.backdropImage {
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    contain: layout style;
+}
+
+.backdropImageFadeIn {
+    animation: backdrop-fadein 800ms ease-in normal both;
+}
+
+@keyframes backdrop-fadein {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* components/images/style */
+@keyframes fadein {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.lazy-image-fadein {
+    opacity: 1;
+    animation: fadein 0.5s;
+}
+
+.lazy-image-fadein-fast {
+    opacity: 1;
+    animation: fadein 0.1s;
+}
+
+.lazy-hidden,
+.lazy-hidden-children * {
+    opacity: 0;
+}
+
+.blurhash-canvas {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* components/homesections/homesections */
+.homeLibraryButton {
+    min-width: 18%;
+    margin: 0.5em !important;
+}
+
+@media all and (max-width: 50em) {
+    .homeLibraryButton {
+        width: 46% !important;
+    }
+}
+
+.homeLibraryIcon {
+    margin-left: 0.5em;
+    margin-right: 0.5em;
+    flex-shrink: 0;
+}
+
+.homeLibraryText {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+/* components/viewManager/viewContainer */
+.mainAnimatedPage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    contain: layout style size;
+
+    /* Can't use will-change because it causes the alpha picker to move when the page scrolls */
+
+    /* will-change: transform; */
+}
+
+@keyframes view-fadeout {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes view-fadein {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes view-slideleft {
+    from {
+        transform: translate3d(100%, 0, 0);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@keyframes view-slideleft-r {
+    from {
+        transform: none;
+    }
+
+    to {
+        transform: translate3d(-100%, 0, 0);
+    }
+}
+
+@keyframes view-slideright {
+    from {
+        transform: translate3d(-100%, 0, 0);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@keyframes view-slideright-r {
+    from {
+        transform: none;
+    }
+
+    to {
+        transform: translate3d(100%, 0, 0);
+    }
+}
+
+/* elements/emby-button/emby-button */
+.emby-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    margin: 0.3em;
+    text-align: center;
+    font-size: inherit;
+    font-family: inherit;
+    color: inherit;
+
+    /* These are getting an outline in opera tv browsers, which run chrome 30 */
+    outline: none !important;
+    outline-width: 0;
+    user-select: none;
+    cursor: pointer;
+    z-index: 0;
+    padding: 0.9em 1em;
+    vertical-align: middle;
+    border: 0;
+    border-radius: 0.2em;
+    font-weight: 600;
+
+    /* Disable webkit tap highlighting */
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    text-decoration: none;
+
+    /* Not crazy about this but it normalizes heights between anchors and buttons */
+    line-height: 1.35;
+    transform-origin: center;
+    transition: 0.2s;
+}
+
+.emby-button.show-focus:focus {
+    transform: scale(1.2);
+    z-index: 1;
+}
+
+.emby-button::-moz-focus-inner {
+    border: 0;
+}
+
+.button-flat {
+    background: transparent;
+}
+
+.button-link {
+    background: transparent;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+    vertical-align: initial;
+}
+
+.button-link:hover {
+    text-decoration: underline;
+}
+
+.emby-button > .material-icons {
+    /* For non-fab buttons that have icons */
+    font-size: 1.36em;
+}
+
+.button-link > .material-icons {
+    font-size: 1em;
+}
+
+.fab {
+    display: inline-flex;
+    border-radius: 50%;
+    padding: 0.6em;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.emby-button.block {
+    display: block;
+    align-items: center;
+    justify-content: center;
+    margin: 0.25em 0;
+    width: 100%;
+}
+
+.paper-icon-button-light {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    margin: 0 0.29em;
+    background: transparent;
+    text-align: center;
+    font-size: inherit;
+    font-family: inherit;
+    color: inherit;
+    user-select: none;
+    cursor: pointer;
+    z-index: 0;
+    min-width: initial;
+    min-height: initial;
+    width: auto;
+    height: auto;
+    padding: 0.556em;
+    vertical-align: middle;
+    border: 0;
+
+    /* These are getting an outline in opera tv browsers, which run chrome 30 */
+    outline: none !important;
+    overflow: hidden;
+    border-radius: 50%;
+
+    /* Disable webkit tap highlighting */
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    justify-content: center;
+    transform-origin: center;
+    transition: 0.2s;
+}
+
+.paper-icon-button-light.show-focus:focus {
+    transform: scale(1.3);
+    z-index: 1;
+}
+
+.paper-icon-button-light::-moz-focus-inner {
+    border: 0;
+}
+
+.paper-icon-button-light:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.paper-icon-button-light > .material-icons {
+    font-size: 1.66956521739130434em;
+
+    /* Make sure its on top of the ripple */
+    position: relative;
+    z-index: 1;
+    vertical-align: middle;
+}
+
+.paper-icon-button-light > div {
+    max-height: 100%;
+    transform: scale(1.8);
+    position: relative;
+    z-index: 1;
+    vertical-align: middle;
+    display: inline;
+    margin: 0 auto;
+}
+
+.emby-button-foreground {
+    position: relative;
+    z-index: 1;
+}
+
+.btnFilterWithBubble {
+    position: relative;
+}
+
+.filterButtonBubble {
+    color: #fff;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1.6em;
+    height: 1.6em;
+    z-index: 100000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 82%;
+    border-radius: 100em;
+    box-shadow: 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+    background: #03a9f4;
+    font-weight: bold;
+}
+
+/* elements/emby-scroller/emby-scroller */
+
+
+.emby-scroller-container {
+    position: relative;
+}
+
+.emby-scroller {
+    padding-left: max(env(safe-area-inset-left), 3.3%);
+    padding-right: max(env(safe-area-inset-right), 3.3%);
+}
+
+.servers > .card > .cardBox {
+    margin-left: 0.6em;
+    margin-right: 0.6em;
+}
+
+/* align first card in scroller to heading */
+.itemsContainer > .card > .cardBox {
+    [dir="ltr"] & {
+        margin-left: 0;
+        margin-right: 1.2em;
+    }
+
+    [dir="rtl"] & {
+        margin-right: 0;
+        margin-left: 1.2em;
+    }
+}
+
+.no-padding {
+    [dir="ltr"] & {
+        padding-left: 0;
+    }
+
+    [dir="rtl"] & {
+        padding-right: 0;
+    }
+}
+
+/* elements/emby-scrollbuttons/emby-scrollbuttons */
+.emby-scrollbuttons {
+    position: absolute;
+    top: 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 104px;
+    min-height: 24px;
+    padding-top: 0.85em;
+    z-index: 1;
+    color: #fff;
+    display: flex;
+
+    [dir="ltr"] & {
+        right: 0;
+    }
+
+    [dir="rtl"] & {
+        left: 0;
+    }
+}
+
+.emby-scrollbuttons-button > .material-icons {
+    min-width: 24px;
+    min-height: 24px;
+    display: block;
+}
+
+/* elements/emby-tabs/emby-tabs */
+.emby-tab-button {
+    box-sizing: border-box;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+    outline: none;
+    width: auto;
+    font-family: inherit;
+    font-size: inherit;
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 1.5em 1.5em;
+    position: relative;
+    height: auto;
+    min-width: initial;
+    line-height: 1.25;
+    border-radius: 0;
+    overflow: hidden;
+    font-weight: 600;
+}
+
+.emby-tab-button.show-focus:focus {
+    /* these buttons are small so scale larger than usual */
+    transform: scale(1.3) !important;
+    background: 0 !important;
+}
+
+.emby-tabs-slider {
+    position: relative;
+}
+
+.tabContent:not(.is-active) {
+    display: none;
+}
+
+/* elements/emby-input/emby-input */
+.emby-input {
+    display: block;
+    margin: 0;
+    margin-bottom: 0 !important;
+    font-family: inherit;
+    font-weight: inherit;
+    padding: 0.4em 0.25em;
+
+    /* must the 16px or larger to prevent iOS page zoom on focus */
+    font-size: 110%;
+
+    /* prevent padding from causing width overflow */
+    box-sizing: border-box;
+    outline: none !important;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    width: 100%;
+}
+
+.emby-input[type=color] {
+    height: 2.5em;
+    padding: 0;
+}
+
+.emby-input::-moz-focus-inner {
+    border: 0;
+}
+
+.emby-input:required {
+    box-shadow: none;
+}
+
+.inputContainer {
+    margin-bottom: 1.8em;
+}
+
+.inlineForm {
+    display: flex;
+}
+
+.inlineForm .inputContainer,
+.inlineForm .selectContainer {
+    flex-basis: 0;
+    flex-grow: 1;
+    margin: 0 0.5em 1.8em;
+}
+
+[dir="rtl"] .inlineForm .inputContainer:last-child,
+[dir="rtl"] .inlineForm .selectContainer:last-child,
+[dir="ltr"] .inlineForm .inputContainer:first-child,
+[dir="ltr"] .inlineForm .selectContainer:first-child {
+    margin-left: 0;
+}
+
+[dir="ltr"] .inlineForm .inputContainer:last-child,
+[dir="ltr"] .inlineForm .selectContainer:last-child,
+[dir="rtl"] .inlineForm .inputContainer:first-child,
+[dir="rtl"] .inlineForm .selectContainer:first-child {
+    margin-right: 0;
+}
+
+.inputLabel {
+    display: inline-block;
+    margin-bottom: 0.25em;
+}
+
+.emby-input + .fieldDescription {
+    margin-top: 0.25em;
+}
+
+.emby-input-iconbutton {
+    align-self: flex-end;
+}
+
+/* elements/emby-select/emby-select */
+.emby-select {
+    display: block;
+    margin: 0;
+    margin-bottom: 0 !important;
+
+    /* Remove select styling */
+
+    /* Font size must the 16px or larger to prevent iOS page zoom on focus */
+    font-size: 110%;
+
+    /* General select styles: change as needed */
+    font-family: inherit;
+    font-weight: inherit;
+
+    /* Prevent padding from causing width overflow */
+    box-sizing: border-box;
+    outline: none !important;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    width: 100%;
+
+    [dir="ltr"] & {
+        padding: 0.5em 1.9em 0.5em 0.5em;
+    }
+
+    [dir="rtl"] & {
+        padding: 0.5em 0.5em 0.5em 1.9em;
+    }
+}
+
+.emby-select[disabled] {
+    background: none !important;
+    border-color: transparent !important;
+    color: inherit !important;
+    appearance: none;
+}
+
+.emby-select::-moz-focus-inner {
+    border: 0;
+}
+
+.selectContainer-inline > .emby-select {
+    font-size: inherit;
+
+    [dir="ltr"] & {
+        padding: 0.3em 1.9em 0.3em 0.5em;
+    }
+
+    [dir="rtl"] & {
+        padding: 0.3em 0.5em 0.3em 1.9em;
+    }
+}
+
+.selectContainer-inline > .emby-select[disabled] {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.emby-select-focusscale {
+    transition: transform 180ms ease-out !important;
+    transform-origin: center center;
+}
+
+.emby-select-focusscale:focus {
+    transform: scale(1.04);
+    z-index: 1;
+}
+
+.emby-select + .fieldDescription {
+    margin-top: 0.25em;
+}
+
+.selectContainer {
+    margin-bottom: 1.8em;
+    position: relative;
+}
+
+.selectContainer-inline {
+    display: inline-flex;
+    margin-bottom: 0;
+    align-items: center;
+}
+
+.selectLabel {
+    display: block;
+    margin-bottom: 0.25em;
+}
+
+.selectContainer-inline > .selectLabel {
+    margin-bottom: 0;
+    margin-right: 0.5em;
+    flex-shrink: 0;
+}
+
+.trackSelections > .selectContainer {
+    margin: 0.4em 0;
+}
+
+.emby-select-withcolor {
+    appearance: none;
+    border-radius: 0.2em;
+}
+
+.selectArrowContainer {
+    position: absolute;
+    top: 0.2em;
+    color: inherit;
+    pointer-events: none;
+
+    [dir="ltr"] & {
+        right: 0.3em;
+    }
+
+    [dir="rtl"] & {
+        left: 0.3em;
+    }
+}
+
+.selectContainer-inline > .selectArrowContainer {
+    top: initial;
+    bottom: 0.24em;
+    font-size: 90%;
+}
+
+.emby-select[disabled] + .selectArrowContainer {
+    display: none;
+}
+
+.selectArrow {
+    margin-top: 1.2em;
+    font-size: 1.7em;
+}
+
+.emby-select-iconbutton {
+    align-self: flex-end;
+}
+
+/* elements/emby-checkbox/emby-checkbox */
+.emby-checkbox-label {
+    position: relative;
+    z-index: 1;
+    vertical-align: middle;
+    display: inline-flex;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    padding-left: 2.4em;
+    align-items: center;
+    height: 2.35em;
+    cursor: pointer;
+}
+
+.checkboxFieldDescription {
+    padding-left: 2.4em;
+}
+
+.checkboxContainer {
+    margin-bottom: 1.8em;
+    display: flex;
+}
+
+.checkboxListContainer {
+    margin-bottom: 1.8em;
+}
+
+.checkboxContainer-withDescription {
+    flex-direction: column;
+}
+
+.emby-checkbox {
+    position: absolute;
+
+    /* This is for focusing purposes, so the focusManager doesn't skip over it */
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    appearance: none;
+    border: none;
+}
+
+.checkboxOutline {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    box-sizing: border-box;
+    width: 1.83em;
+    height: 1.83em;
+    margin: 0;
+    overflow: hidden;
+    border: 0.14em solid currentcolor;
+    border-radius: 0.14em;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.checkboxIcon {
+    font-size: 1.6em;
+    color: #fff;
+}
+
+.checkboxIcon-checked,
+.emby-checkbox-label .checkboxIcon-checked {
+    display: none;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline > .checkboxIcon-checked {
+    /* background color set by theme */
+    display: flex !important;
+}
+
+.emby-checkbox:checked + span + .checkboxOutline > .checkboxIcon-unchecked {
+    /* background color set by theme */
+    display: none !important;
+}
+
+.emby-checkbox:checked[disabled] + span + .checkboxOutline > .checkboxIcon {
+    background-color: rgba(0, 0, 0, 0.26);
+}
+
+.checkboxLabel {
+    position: relative;
+    margin: 0;
+}
+
+.checkboxList > .emby-checkbox-label {
+    display: flex;
+    margin: 0.5em 0;
+}
+
+.checkboxList-verticalwrap {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.checkboxList-verticalwrap > .emby-checkbox-label {
+    display: inline-flex;
+    margin: 0.3em 0 0.3em 0;
+    width: 12em;
+}
+
+.checkboxList > .sectioncheckbox > .emby-checkbox-label {
+    display: flex;
+    margin: 0.5em 0;
+}
+
+.checkboxList-paperList {
+    padding: 1em !important;
+}
+
+.checkboxListLabel {
+    margin-bottom: 0.25em;
+}
+
+@keyframes repaintChrome {
+    from {
+        margin: 0;
+    }
+
+    to {
+        margin: 0;
+    }
+}
+
+/* elements/emby-slider/emby-slider */
+.mdl-slider {
+    width: 100%;
+    appearance: none;
+    height: 150%;/* 150% is needed, else ie and edge won't display the thumb properly */
+    background: transparent;
+    user-select: none;
+    outline: 0;
+    color: #00a4dc;
+    align-self: center;
+    z-index: 1;
+    cursor: pointer;
+    margin: 0;
+
+    /* Disable webkit tap highlighting */
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    display: block;
+
+    font-size: inherit; /* Chrome and Firefox override font size for 'input' */
+}
+
+.mdl-slider::-moz-focus-outer {
+    border: 0;
+}
+
+.mdl-slider::-ms-tooltip {
+    display: none;
+}
+
+.mdl-slider::-webkit-slider-runnable-track {
+    background: transparent;
+}
+
+.mdl-slider::-ms-track {
+    background: none;
+    color: transparent;
+    height: 0.2em;
+    width: 100%;
+    border: none;
+}
+
+.mdl-slider::-ms-fill-lower {
+    display: none;
+}
+
+.mdl-slider::-ms-fill-upper {
+    display: none;
+}
+
+.slider-browser-edge {
+    margin-left: -0.16em;
+    margin-right: -0.16em;
+    width: 150%; /* need to occupy space */
+}
+
+.mdl-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.08em;
+    height: 1.08em;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #00a4dc;
+    border: none;
+    transition: 0.2s;
+    pointer-events: none;
+}
+
+.mdl-slider-hoverthumb:hover::-webkit-slider-thumb {
+    transform: scale(1.3);
+}
+
+.mdl-slider.show-focus:focus::-webkit-slider-thumb {
+    transform: scale(1.3);
+}
+
+.mdl-slider::-moz-range-thumb {
+    appearance: none;
+    width: 1.08em;
+    height: 1.08em;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #00a4dc;
+    background-image: none;
+    border: none;
+    transition: 0.2s;
+}
+
+.mdl-slider-hoverthumb:hover::-moz-range-thumb {
+    transform: scale(1.3);
+}
+
+.mdl-slider.show-focus:focus::-moz-range-thumb {
+    transform: scale(1.3);
+}
+
+.mdl-slider::-ms-thumb {
+    appearance: none;
+    width: 1.4em;
+    height: 1.4em;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #00a4dc;
+    border: none;
+    transform: scale(0.771429);
+    transition: 0.2s;
+}
+
+.mdl-slider-hoverthumb:hover::-ms-thumb {
+    transform: none;
+}
+
+.mdl-slider.show-focus:focus::-ms-thumb {
+    transform: none;
+}
+
+.mdl-slider[disabled]::-webkit-slider-thumb {
+    display: none;
+}
+
+.mdl-slider[disabled]::-moz-range-thumb {
+    display: none;
+}
+
+.mdl-slider[disabled]::-ms-thumb {
+    display: none;
+}
+
+.mdl-slider-container {
+    height: 1.25em;
+    position: relative;
+    background: none;
+    display: flex;
+    flex-direction: row;
+}
+
+.mdl-slider-background-flex-container {
+    width: 100%;
+    box-sizing: border-box;
+    top: 50%;
+    position: absolute;
+    padding: 0 0.54em; /* half of slider thumb size */
+
+    [dir="ltr"] & {
+        left: 0;
+    }
+
+    [dir="rtl"] & {
+        right: 0;
+    }
+}
+
+.mdl-slider-background-flex {
+    background: rgba(255, 255, 255, 0.3);
+    height: 0.2em;
+    margin-top: -0.1em;
+    width: 100%;
+    top: 50%;
+    display: flex;
+    overflow: hidden;
+    border: 0;
+    padding: 0;
+
+    [dir="ltr"] & {
+        left: 0;
+    }
+
+    [dir="rtl"] & {
+        right: 0;
+    }
+}
+
+.mdl-slider-background-flex-inner {
+    position: relative;
+    width: 100%;
+}
+
+.mdl-slider-background-lower {
+    /* transition: width 0.18s cubic-bezier(0.4, 0, 0.2, 1); */
+    position: absolute;
+    width: 0;
+    top: 0;
+    bottom: 0;
+    background-color: #00a4dc;
+
+    [dir="ltr"] & {
+        left: 0;
+    }
+
+    [dir="rtl"] & {
+        right: 0;
+    }
+}
+
+.mdl-slider-background-lower-clear {
+    background-color: transparent;
+}
+
+.mdl-slider-background-lower-withtransform {
+    width: 100%;
+
+    /* transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1); */
+    transform-origin: left center;
+    transform: scaleX(0);
+}
+
+.mdl-slider-background-upper {
+    /* transition: left 0.18s cubic-bezier(0.4, 0, 0.2, 1), width 0.18s cubic-bezier(0.4, 0, 0.2, 1); */
+    background: #666;
+    background: rgba(255, 255, 255, 0.4);
+    position: absolute;
+    left: 0;
+    width: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.sliderBubbleTrack {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 0.54em; /* half of slider thumb size */
+}
+
+.sliderBubble {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate3d(-50%, -120%, 0);
+    background: #282828;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.sliderBubbleText {
+    margin: 0;
+    padding: 0.5em 0.75em;
+}
+
+/* FIXME: 'sliderContainer' is used to wrap slider's pieces */
+.sliderContainer-settings {
+    margin-bottom: 1.8em;
+    position: relative;
+}
+
+.sliderContainer-settings .mdl-slider-container {
+    height: 2.83em; /* similar to emby-input with its 110% font-size */
+}
+
+.sliderLabel {
+    display: block;
+    margin-bottom: 0.25em;
+}
+
+.sliderMarkerContainer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin: 0 0.54em; /* half of slider thumb size */
+}
+
+.sliderMarker {
+    position: absolute;
+    width: 2px;
+    height: 12px;
+    transform: translate3d(0, 25%, 0);
+}
+
+.sliderMarker.unwatched {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.sliderMarker.watched {
+    background-color: #00a4dc;
+}
+
+/* controllers/session/login/login */
+.loginDisclaimerContainer {
+    display: flex;
+    margin-top: 2em;
+}
+
+.loginDisclaimer {
+    margin: 0 auto;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p {
+        text-align: center;
+    }
+
+    ol,
+    ul {
+        max-width: 40em;
+        margin-left: auto;
+        margin-right: auto;
+        width: fit-content;
+    }
+}
+
+/* plugins/htmlVideoPlayer/style */
+.videoPlayerContainer {
+    position: fixed !important;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    background: #000 !important;
+}
+
+.videoPlayerContainer-onTop {
+    z-index: 1000;
+}
+
+.videoPlayerContainer .libassjs-canvas-parent {
+    order: -1;
+}
+
+/* Controls are enabled for devices that don't support autoplay. They will be hidden when playback starts.
+   In Tizen 2.3 (and probably other old web engines), subtitles are located under '-webkit-media-controls' tree.
+   Therefore, we hide controls only if they are enabled.
+ */
+video[controls]::-webkit-media-controls {
+    display: none !important;
+}
+
+.htmlvideoplayer {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+    height: 100%;
+}
+
+.htmlvideoplayer::cue {
+    background-color: transparent;
+    text-shadow: 0.14em 0.14em 0.14em rgba(0, 0, 0, 1);
+    -webkit-font-smoothing: antialiased;
+    font-family: inherit;
+    line-height: normal; /* Restore value. See -webkit-media-text-track-container 'line-height' */
+}
+
+.htmlvideoplayer::-webkit-media-text-track-container {
+    font-size: 170% !important; /* Override element inline style */
+    line-height: 50%; /* Child element cannot set line height smaller than its parent has. This allow smaller values for children */
+}
+
+.htmlvideoplayer::-webkit-media-text-track-display {
+    max-width: 70%;
+    margin-left: 15%;
+}
+
+.videoSubtitles {
+    position: fixed;
+    bottom: 0;
+    text-align: center;
+    left: 0;
+    right: 0;
+    color: #fff;
+    font-size: 170%;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.videoSubtitlesInner {
+    max-width: 70%;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.videoSecondarySubtitlesInner {
+    max-width: 70%;
+    background-color: rgba(0, 0, 0, 0.8);
+    min-height: 0 !important;
+    margin-top: 0.5em !important;
+    margin-bottom: 0.5em !important;
+}
+
+@keyframes htmlvideoplayer-zoomin {
+    from {
+        transform: scale3d(0.2, 0.2, 0.2);
+        opacity: 0.6;
+    }
+
+    to {
+        transform: none;
+        opacity: initial;
+    }
+}

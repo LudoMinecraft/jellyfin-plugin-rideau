@@ -1,0 +1,9 @@
+/* Shared by every part. ":root" in front of a selector makes it win over Jellyfin's theme, which loads later. */
+:root {
+  --rideau-night: #0c090b;
+  --rideau-fold: #1b1418;
+  --rideau-fold-light: #2c2127;
+  --rideau-ivory: #f4ede4;
+  --rideau-dim: rgba(244, 237, 228, .64);
+  --rideau-ease: cubic-bezier(.2, .7, .2, 1);
+}

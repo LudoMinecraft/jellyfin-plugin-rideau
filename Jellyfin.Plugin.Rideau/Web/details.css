@@ -1,0 +1,38 @@
+/* data-rideau-page comes from rideau.js. Jellyfin veils the backdrop at 86 %; on this page the veil becomes a fade,
+   and closes again once the page scrolls, so the rows below stay readable. */
+[data-rideau-page="details"]:root .backgroundContainer.withBackdrop {
+  background: linear-gradient(0deg, var(--rideau-night) 8%, rgba(12, 9, 11, .5) 55%, rgba(12, 9, 11, .12) 100%), linear-gradient(90deg, rgba(12, 9, 11, .8), rgba(12, 9, 11, 0) 70%);
+}
+[data-rideau-page="details"]:root .backgroundContainer.withBackdrop::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: var(--rideau-night); opacity: .88; transition: opacity .4s ease;
+}
+[data-rideau-page="details"].rideau-top:root .backgroundContainer.withBackdrop::before { opacity: 0; }
+[data-rideau-page="details"] .backdropImage { background-position: 50% 20%; }
+
+:root .itemDetailPage.noBackdropTransparency .detailPagePrimaryContainer,
+:root .itemDetailPage.noBackdropTransparency .detailPageSecondaryContainer,
+:root .itemDetailPage .detailPagePrimaryContainer .detailRibbon { background: none; }
+:root .itemDetailPage .detailImageContainer .cardScalable { border-radius: .6em; overflow: hidden; }
+
+/* On phones the picture is part of the page */
+.layout-mobile:root .itemBackdrop { -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent); mask-image: linear-gradient(180deg, #000 45%, transparent); }
+
+/* Title over the picture, buttons on their own line */
+.layout-desktop:root .itemDetailPage .detailRibbon { flex-wrap: wrap; align-items: flex-end; height: auto; min-height: 7.2em; margin-top: -11em; }
+.layout-desktop:root .itemDetailPage .infoWrapper { flex: 1 0 100%; }
+.layout-desktop:root .itemDetailPage h1.itemName,
+.layout-desktop:root .itemDetailPage h1.parentName,
+.layout-tv:root .itemDetailPage h1.itemName,
+.layout-tv:root .itemDetailPage h1.parentName { margin-bottom: .2em; font-size: 3em; font-weight: 700; line-height: 1.1; letter-spacing: -.025em; white-space: normal; }
+:root .itemDetailPage .itemMiscInfo { font-weight: 600; text-shadow: 0 0 1em rgba(12, 9, 11, .7); }
+:root .itemDetailPage .overview { max-width: 46em; font-size: 1.08em; line-height: 1.6; }
+:root .itemDetailPage .tagline { margin: .4em 0; font-size: 1.3em; font-weight: 600; }
+:root .itemDetailPage .tagline:empty { display: none; }
+
+/* Play says what it does: the label is the tooltip, which Jellyfin already translates */
+:root .itemDetailPage .btnPlay { flex-direction: row; margin: 0 .9em 0 0 !important; padding: .55em 1.5em .55em 1.1em !important; border-radius: .45em; background: var(--rideau-ivory); color: var(--rideau-night); }
+[dir="rtl"] .itemDetailPage .btnPlay.detailButton.button-flat { margin: 0 0 0 .9em !important; }
+:root .itemDetailPage .btnPlay::after { content: attr(title); margin: 0 .35em; font-weight: 700; }
+:root .itemDetailPage .btnPlay:hover { background: #fff; color: var(--rideau-night); }
+:root .itemDetailPage .detailButton:focus-visible { box-shadow: 0 0 0 .2em var(--rideau-accent); }
+:root .itemDetailPage .btnPlay.show-focus:focus { background: var(--rideau-ivory); box-shadow: 0 0 0 .18em var(--rideau-night), 0 0 0 .4em var(--rideau-accent); transform: scale(1.06); }

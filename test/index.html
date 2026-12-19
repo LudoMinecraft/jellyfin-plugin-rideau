@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- A fake Jellyfin: its real styles and page templates (test/jellyfin), with invented films. See server.mjs for the address options. -->
+<html class="preload" dir="ltr" lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jellyfin</title>
+  <link rel="stylesheet" href="jellyfin/app.css">
+  <style>
+    /* From Jellyfin's index.html */
+    .hide, .layout-desktop .hide-desktop, .layout-mobile .hide-mobile, .layout-tv .hide-tv { display: none !important; }
+    .preload { background-color: #101010; }
+
+    /* Stand-in for the Material Icons font */
+    .material-icons { display: inline-block; width: 1em; height: 1em; font-size: 24px; line-height: 1; flex-shrink: 0; background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+    .cardPadder .material-icons { display: none; }
+  </style>
+</head>
+<body dir="ltr">
+  <div id="reactRoot"></div>
+  <script src="jellyfin/views.js"></script>
+  <script src="fake-jellyfin.js"></script>
+  <script>if (new URLSearchParams(location.search).has("check")) document.write('<script src="checks.js" defer><\/script>');</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* The picture grows inside its frame: Jellyfin clips whatever leaves the card. */
+:root .cardScalable { border-radius: .45em; overflow: hidden; }
+:root .cardContent,
+:root .cardImageContainer,
+:root .cardOverlayContainer,
+:root .blurhash-canvas,
+:root .cardBox:not(.visualCardBox) .cardPadder { border-radius: 0; }
+:root .cardScalable .cardImageContainer { transition: transform .45s var(--rideau-ease); }
+@media (hover: hover) and (pointer: fine) {
+  :root .card-hoverable:hover .cardScalable .cardImageContainer { transform: scale(1.06); }
+}
+
+/* Keyboard: Jellyfin removes every outline on cards, this one shows the position again */
+:root .card a.cardImageContainer:focus-visible { box-shadow: inset 0 0 0 .2em var(--rideau-accent); }
+
+/* Remote control. Same room as Jellyfin's own .5em frame, so no card moves. */
+:root .card.show-focus:not(.show-animation) .cardBox:not(.visualCardBox) .cardScalable { border-width: .25em; border-radius: .7em; margin: .25em; }
+:root .card.show-focus.show-animation:focus .cardScalable { box-shadow: 0 0 0 .2em var(--rideau-accent); }
+
+/* Pointer overlay */
+:root .cardOverlayContainer { background: linear-gradient(0deg, rgba(12, 9, 11, .88) 0%, rgba(12, 9, 11, .2) 55%, rgba(12, 9, 11, .1) 100%); }
+:root .cardOverlayContainer > .cardOverlayFab-primary { background-color: var(--rideau-ivory); color: var(--rideau-night); }
+:root .cardOverlayContainer > .cardOverlayFab-primary:hover:not(:disabled) { background-color: #fff; color: var(--rideau-night); transform: scale(1.12); }
+
+/* Captions line up with the picture and the section title */
+:root .cardBox .cardTextCentered,
+:root .cardBox .cardTextCentered > .textActionButton { text-align: left !important; text-align: start !important; }
+:root .itemsContainer .cardBox:not(.visualCardBox) .cardText { padding-left: .1em; padding-right: .1em; }
+:root .itemsContainer .card.show-focus:not(.show-animation) .cardBox:not(.visualCardBox) .cardText { padding-left: .5em; padding-right: .5em; }
+:root .cardBox:not(.visualCardBox) .cardText-first { padding-top: .55em; font-weight: 600; }
+
+/* Resume bar */
+:root .innerCardFooterClear .itemProgressBar { height: .25em; margin: 0 .6em .6em; border-radius: 1em; overflow: hidden; background: rgba(244, 237, 228, .3); }
+
+:root .sectionTitle-cards { font-weight: 600; letter-spacing: -.01em; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root .cardScalable .cardImageContainer { transition: none; }
+  :root .card-hoverable:hover .cardScalable .cardImageContainer { transform: none; }
+}

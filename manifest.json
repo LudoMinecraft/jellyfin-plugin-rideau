@@ -1,0 +1,21 @@
+[
+  {
+    "guid": "f0180e11-1c5f-4454-8ef6-afbe710689ee",
+    "name": "Rideau",
+    "description": "Rideau gives the Jellyfin web interface the calm of a cinema. The home page opens on a film or series you have not seen, behind a velvet curtain. Film pages show their picture full screen. Colours, cards, header, sign-in page, loading placeholders and page transitions follow the same design. Every improvement has its own switch, and the accent colour is yours to choose. Works with mouse, touch, keyboard and remote control. Nothing of the plugin runs while a film plays. Requires the 'File Transformation' plugin if Jellyfin cannot write to its web folder.",
+    "overview": "A dark, elegant cinema look for the whole Jellyfin web interface, with a switch for every improvement.",
+    "owner": "LudoMinecraft",
+    "category": "General",
+    "imageUrl": "https://raw.githubusercontent.com/LudoMinecraft/jellyfin-plugin-rideau/main/logo.png",
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "- First release",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "",
+        "checksum": "",
+        "timestamp": ""
+      }
+    ]
+  }
+]

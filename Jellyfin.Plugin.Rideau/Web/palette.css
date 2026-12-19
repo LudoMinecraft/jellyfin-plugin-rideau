@@ -1,0 +1,107 @@
+/* Colours only. Reaches the player's bars too, since they use the same classes. */
+html:root,
+:root .backgroundContainer,
+:root .dialog,
+:root .nowPlayingPlaylist,
+:root .nowPlayingContextMenu,
+:root .mainDrawer,
+:root .drawer-open { background-color: var(--rideau-night); }
+html:root,
+:root .skinHeader { color: rgba(244, 237, 228, .87); }
+:root .backgroundContainer.withBackdrop { background-color: rgba(12, 9, 11, .86); }
+
+:root .skinHeader-withBackground:not(.osdHeader),
+:root .collapseContent,
+:root .formDialogFooter:not(.formDialogFooter-clear),
+:root .formDialogHeader:not(.formDialogHeader-clear),
+:root .paperList,
+:root .visualCardBox,
+:root .appfooter,
+:root .playlistSectionButton,
+:root .toast,
+:root .actionSheet.dialog,
+:root .cardBox:not(.visualCardBox) .cardPadder { background-color: var(--rideau-fold); }
+:root .cardPadder .cardImageIcon { color: rgba(244, 237, 228, .1); }
+
+:root .cardText-secondary,
+:root .fieldDescription,
+:root .listItem .secondary,
+:root .nowPlayingBarSecondaryText,
+:root .secondaryText { color: var(--rideau-dim); }
+:root .listItem:hover,
+:root .navMenuOption:hover { background: var(--rideau-fold); }
+:root .listItem:focus { background: var(--rideau-fold-light); }
+
+:root .fab,
+:root .raised { background: var(--rideau-fold-light); color: var(--rideau-ivory); }
+:root .button-submit { background: var(--rideau-ivory); color: var(--rideau-night); }
+:root .button-submit:focus { background: #fff; color: var(--rideau-night); }
+:root .button-delete { background: #b3332f; color: #fff; }
+:root .emby-button.show-focus:focus { background: var(--rideau-accent); color: var(--rideau-night); }
+:root .navMenuOption-selected { background: var(--rideau-fold-light) !important; color: var(--rideau-accent); }
+
+:root .emby-input,
+:root .emby-textarea,
+:root .emby-select-withcolor { background-color: var(--rideau-fold); border-color: var(--rideau-fold-light); }
+:root .emby-select-withcolor > option { background: var(--rideau-fold); }
+:root .emby-input:focus,
+:root .emby-textarea:focus { border-color: var(--rideau-accent); }
+:root .emby-select-withcolor:focus { border-color: var(--rideau-accent) !important; }
+:root .emby-select-tv-withcolor:focus { background-color: var(--rideau-accent) !important; color: var(--rideau-night) !important; }
+:root .inputLabelFocused,
+:root .selectLabelFocused,
+:root .textareaLabelFocused,
+:root .button-link,
+:root .emby-tab-button:hover,
+:root .emby-tab-button.show-focus:focus,
+:root .upNextDialog-countdownText,
+:root .metadataSidebarIcon { color: var(--rideau-accent); }
+:root .button-accent-flat,
+:root .buttonActive { color: var(--rideau-accent) !important; }
+:root .paper-icon-button-light.show-focus:focus,
+:root .paper-icon-button-light:active:not(:disabled) { color: var(--rideau-accent); background-color: rgba(244, 237, 228, .14); }
+@media (hover: hover) and (pointer: fine) {
+  :root .button-flat:hover { color: var(--rideau-accent); }
+  :root .paper-icon-button-light:hover:not(:disabled) { color: var(--rideau-accent); background-color: rgba(244, 237, 228, .14); }
+}
+
+:root .emby-checkbox:checked + span + .checkboxOutline { border-color: var(--rideau-accent); background-color: var(--rideau-accent); }
+:root .emby-checkbox:focus:not(:checked) + span + .checkboxOutline { border-color: var(--rideau-accent); }
+:root .emby-checkbox:focus + span + .checkboxOutline { border-color: var(--rideau-ivory); }
+:root .checkboxIcon-checked { color: var(--rideau-night); }
+
+:root .itemProgressBarForeground:not(.itemProgressBarForeground-recording),
+:root .mdl-slider-background-lower:not(.mdl-slider-background-lower-clear),
+:root .sliderMarker.watched { background-color: var(--rideau-accent); }
+:root .mdl-slider { color: var(--rideau-accent); }
+:root .mdl-slider::-webkit-slider-thumb { background: var(--rideau-accent); }
+:root .mdl-slider::-moz-range-thumb { background: var(--rideau-accent); }
+:root .progressring-spiner { border-color: var(--rideau-accent); }
+:root .countIndicator,
+:root .playedIndicator,
+:root .fullSyncIndicator,
+:root .mediaSourceIndicator { background: rgba(12, 9, 11, .82); color: var(--rideau-accent); }
+:root .itemSelectionPanel { border-color: var(--rideau-accent); }
+:root .selectionCommandsPanel,
+:root .alphaPickerButton-tv:focus,
+:root .filterButtonBubble { background: var(--rideau-accent); color: var(--rideau-night) !important; }
+:root .card:focus .cardBox.visualCardBox,
+:root .card:focus .cardBox:not(.visualCardBox) .cardScalable { border-color: var(--rideau-accent) !important; }
+
+:root .detailTableBodyRow-shaded:nth-child(even) { background: var(--rideau-fold); }
+.layout-desktop:root .detailRibbon,
+.layout-mobile:root .detailRibbon { background: rgba(27, 20, 24, .8); }
+:root .noBackdropTransparency .detailPagePrimaryContainer,
+:root .noBackdropTransparency .detailPageSecondaryContainer { background-color: var(--rideau-night); }
+:root .defaultCardBackground1 { background-color: #3a1f29; }
+:root .defaultCardBackground2 { background-color: #5b3440; }
+:root .defaultCardBackground3 { background-color: #4a3626; }
+:root .defaultCardBackground4 { background-color: #2b2b3d; }
+:root .defaultCardBackground5 { background-color: #26393a; }
+:root .guide-channelHeaderCell:focus,
+:root .programCell:focus { background-color: var(--rideau-accent) !important; color: var(--rideau-night) !important; }
+
+:root * { scrollbar-color: var(--rideau-fold-light) transparent; }
+:root ::-webkit-scrollbar-track-piece { background-color: transparent; }
+:root ::-webkit-scrollbar-thumb:horizontal,
+:root ::-webkit-scrollbar-thumb:vertical { background: var(--rideau-fold-light); }
